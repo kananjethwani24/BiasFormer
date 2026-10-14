@@ -1,0 +1,172 @@
+{
+  "experiment": "peterson2021using/exp1.csv",
+  "sessions": 13735,
+  "pairs": {
+    "train": 727117,
+    "val": 90997,
+    "test": 92189
+  },
+  "status": "COMPLETE input diagnostic; not neural inference",
+  "pair_cap": null,
+  "pair_sampling": "all valid next-trial masking pairs",
+  "max_history": 64,
+  "skipped_before_cap": {
+    "Source has no supported feedback": 173337
+  },
+  "feedback_kind": "received_reward",
+  "real_swaps": "NOT APPROVED FOR RESEARCH USE",
+  "neural_results": "NOT RUN: trained Person 2 predictor not supplied",
+  "human_behavior": {
+    "train": {
+      "n": 727117,
+      "quantile_edges": [
+        -1.0,
+        11.0,
+        23.0
+      ],
+      "bin_definition": "data-derived reward bins; not win/loss labels; edge values enter upper bin",
+      "stay_probability": 0.7345626632302642,
+      "switch_probability": 0.2654373367697358,
+      "participant_count": 10216,
+      "participant_macro_stay_probability": 0.7349169211641782,
+      "bins": [
+        {
+          "bin": 0,
+          "n": 178933,
+          "stay_probability": 0.6906942822173663
+        },
+        {
+          "bin": 1,
+          "n": 182757,
+          "stay_probability": 0.7488687163829566
+        },
+        {
+          "bin": 2,
+          "n": 180272,
+          "stay_probability": 0.75
+        },
+        {
+          "bin": 3,
+          "n": 185155,
+          "stay_probability": 0.7478058923604548
+        }
+      ],
+      "association": {
+        "n": 727117,
+        "pearson": 0.0327449908036239,
+        "spearman": 0.043351531446736404,
+        "status": "descriptive_only"
+      },
+      "interpretation": "Key repetition only; changing tasks/action meanings may confound behavior. No causal claim."
+    },
+    "val": {
+      "n": 90997,
+      "quantile_edges": [
+        -1.0,
+        11.0,
+        23.0
+      ],
+      "bin_definition": "data-derived reward bins; not win/loss labels; edge values enter upper bin",
+      "stay_probability": 0.7277162983395057,
+      "switch_probability": 0.2722837016604943,
+      "participant_count": 1274,
+      "participant_macro_stay_probability": 0.7275668465971573,
+      "bins": [
+        {
+          "bin": 0,
+          "n": 23009,
+          "stay_probability": 0.6849928288930418
+        },
+        {
+          "bin": 1,
+          "n": 23047,
+          "stay_probability": 0.7432203757538942
+        },
+        {
+          "bin": 2,
+          "n": 22196,
+          "stay_probability": 0.7399981978734907
+        },
+        {
+          "bin": 3,
+          "n": 22745,
+          "stay_probability": 0.7432402725873818
+        }
+      ],
+      "association": {
+        "n": 90997,
+        "pearson": 0.030615549467723845,
+        "spearman": 0.04268600663756746,
+        "status": "descriptive_only"
+      },
+      "interpretation": "Key repetition only; changing tasks/action meanings may confound behavior. No causal claim."
+    },
+    "test": {
+      "n": 92189,
+      "quantile_edges": [
+        -1.0,
+        11.0,
+        23.0
+      ],
+      "bin_definition": "data-derived reward bins; not win/loss labels; edge values enter upper bin",
+      "stay_probability": 0.7309548861577846,
+      "switch_probability": 0.2690451138422154,
+      "participant_count": 1285,
+      "participant_macro_stay_probability": 0.7318532979407723,
+      "bins": [
+        {
+          "bin": 0,
+          "n": 22965,
+          "stay_probability": 0.6898758981058132
+        },
+        {
+          "bin": 1,
+          "n": 23095,
+          "stay_probability": 0.7426715739337519
+        },
+        {
+          "bin": 2,
+          "n": 23074,
+          "stay_probability": 0.747074629453064
+        },
+        {
+          "bin": 3,
+          "n": 23055,
+          "stay_probability": 0.7440034699631316
+        }
+      ],
+      "association": {
+        "n": 92189,
+        "pearson": 0.033887350965658244,
+        "spearman": 0.04346044922482301,
+        "status": "descriptive_only"
+      },
+      "interpretation": "Key repetition only; changing tasks/action meanings may confound behavior. No causal claim."
+    }
+  },
+  "reward_baseline": {
+    "status": "REAL training-mean reward baseline; not neural",
+    "training_mean": 11.297530847420775,
+    "splits": {
+      "train": {
+        "n": 735880,
+        "mse": 456.27755614169405,
+        "rmse": 21.360654394041724,
+        "mae": 15.64400827173433
+      },
+      "val": {
+        "n": 92080,
+        "mse": 460.5843529859741,
+        "rmse": 21.461229065129846,
+        "mae": 15.755725549130064
+      },
+      "test": {
+        "n": 93300,
+        "mse": 446.5165289734521,
+        "rmse": 21.130937721110534,
+        "mae": 15.54281428489698
+      }
+    }
+  },
+  "mask_semantics": "Mask only experienced numeric feedback; unchosen feedback is preserved. Information-removal diagnostic, not a causal intervention."
+}

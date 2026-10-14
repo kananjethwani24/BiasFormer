@@ -1,0 +1,17 @@
+{
+  "input_archive": "BiasFormer_person1_fixed.zip",
+  "input_archive_sha256": "cd3e896d892913222372d208d422b70b89efc2bdc275b9d18330ba470494848d",
+  "original_files_unchanged": {
+    "run_pipeline.py": true,
+    "test_parse.py": true
+  },
+  "python": "3.12.0",
+  "tested_versions": {
+    "torch": "2.8.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.1",
+    "scipy": "1.16.1",
+    "pytest": "9.0.3"
+  },
+  "parquet_reader": "pyarrow 26.0.0 (workspace-local wheel)"
+}

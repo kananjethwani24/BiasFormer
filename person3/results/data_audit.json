@@ -1,0 +1,32 @@
+{
+  "source": "C:\\Users\\umeka\\Documents\\Codex\\2026-10-13\\ti\\outputs\\BiasFormer_person3\\..\\..\\work\\person3\\output\\participant_histories.jsonl",
+  "sessions": {
+    "frey2017cct/exp1.csv": 1368,
+    "frey2017risk/exp1.csv": 1331,
+    "jansen2021dunningkruger/exp1.csv": 3192,
+    "peterson2021using/exp1.csv": 13735,
+    "ruggeri2022globalizability/exp1.csv": 11937,
+    "wulff2018description/exp1.csv": 1721,
+    "wulff2018sampling/exp1.csv": 3942
+  },
+  "trials": {
+    "frey2017cct/exp1.csv": 613299,
+    "frey2017risk/exp1.csv": 1496974,
+    "jansen2021dunningkruger/exp1.csv": 89376,
+    "peterson2021using/exp1.csv": 1097375,
+    "ruggeri2022globalizability/exp1.csv": 142236,
+    "wulff2018description/exp1.csv": 27735,
+    "wulff2018sampling/exp1.csv": 1015249
+  },
+  "supported_feedback_observations": {
+    "peterson2021using/exp1.csv": 921260,
+    "wulff2018sampling/exp1.csv": 944233
+  },
+  "missing_feedback": {
+    "peterson2021using/exp1.csv": 176115,
+    "wulff2018sampling/exp1.csv": 71016
+  },
+  "ambiguous_or_out_of_range_feedback": {},
+  "bahrami_present": false,
+  "status": "REAL DATA STRUCTURAL AUDIT; no model inference"
+}

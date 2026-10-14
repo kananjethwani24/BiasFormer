@@ -1,0 +1,43 @@
+{
+  "pair_records_checked": 910303,
+  "split_counts": {
+    "train": 727117,
+    "val": 90997,
+    "test": 92189
+  },
+  "unique_ids": true,
+  "temporal_order_valid": true,
+  "manifest_membership_valid": true,
+  "source_data": {
+    "experiment_summary.csv": {
+      "sha256": "2b256dd250eeedf30270746a0b2ad1fdb3dba1061f46cb434f1a5fb52157bab7",
+      "bytes": 2439,
+      "unchanged": true
+    },
+    "participant_histories.jsonl": {
+      "sha256": "c96e803822ef6affdd096c7b4cace18806a1e69e7098e42e67848678bf44160c",
+      "bytes": 1162543755,
+      "unchanged": true
+    },
+    "test.parquet": {
+      "sha256": "d64a8b54d53371ef8e412070fc0c0688b85fab165386e9d277f846333f15d56b",
+      "bytes": 9376720,
+      "unchanged": true
+    },
+    "train.parquet": {
+      "sha256": "c22f03635ce858a2f175ddf7dba6499f4af6969513fd329e937e3eba26bcf9c2",
+      "bytes": 73602606,
+      "unchanged": true
+    },
+    "trials_structured.parquet": {
+      "sha256": "55507266f67c343aeb782917052097661392706ff812a848e4b7255b5e67449d",
+      "bytes": 108202651,
+      "unchanged": true
+    },
+    "val.parquet": {
+      "sha256": "09a99513a1f2e6ea8d99b2b6259e395b1e620de8f58e47d0348d2493e075a712",
+      "bytes": 10244194,
+      "unchanged": true
+    }
+  }
+}

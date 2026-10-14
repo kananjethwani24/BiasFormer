@@ -1,0 +1,8 @@
+numpy>=1.26
+pandas>=2.0
+pyarrow>=14
+torch>=2.2
+scipy>=1.11
+pytest>=8
+# Optional, only to reload raw Psych-101 from Hugging Face:
+# datasets>=2.18
