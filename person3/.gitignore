@@ -1,0 +1,33 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+output/
+results/*/behavior.jsonl
+results/*/masking_pairs.jsonl
+*.npz
+# Reproducible intermediates stay local.
+results/*/cache/
+results/*/predictions/
+*.npy
+
+# Source-only publication: regenerate all experiment artifacts locally.
+results/
+*.joblib
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.parquet
+*.arrow
+*.jsonl
+*.log
+*.tmp
+*.zip
+.env
+.env.*
+credentials*.json
+*.pem
+*.key

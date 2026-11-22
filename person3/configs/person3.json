@@ -1,0 +1,11 @@
+{
+  "experiment": "peterson2021using/exp1.csv",
+  "max_history": 64,
+  "js_log_base": 2,
+  "feedback_objective": "consistency",
+  "feedback_weight": 0.0,
+  "reward_loss": "huber",
+  "huber_delta": 1.0,
+  "seed": 42,
+  "note": "Feedback auxiliary training disabled until a task-specific rationale is selected. Preserve existing split assignments."
+}
