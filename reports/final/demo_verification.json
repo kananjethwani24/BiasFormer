@@ -1,0 +1,24 @@
+{
+  "checkpoint_sha256": "2e91d8808702828f1669c4e051e9c260d9cd0642f71cd6ba7f310ca403ba48ce",
+  "browser": "Codex in-app browser",
+  "cases": {
+    "real_choice_prediction": "passed: G 52.9%, N 47.1%",
+    "reward_prediction": "passed: 23.74 points in the inspected example",
+    "feedback_intervention": "passed: changed only the eligible prior chosen reward; largest probability change 13.87 percentage points, JS 0.01402",
+    "confirmation_assessment": "passed: experimental status, ordinal intensity, reference and unavailable outputs shown",
+    "overconfidence_assessment": "passed: experimental status, ordinal intensity, reference and unavailable outputs shown",
+    "evaluation": "passed: displayed held-out metrics match the saved artifact",
+    "report_download": "passed: downloaded JSON equals the packaged results object",
+    "architecture": "passed",
+    "demo_guide": "passed",
+    "narrow_viewport": "passed: document width 627px within viewport 642px",
+    "result_visibility": "passed: narrow layout scrolls to completed prediction",
+    "javascript_errors": []
+  },
+  "software_tests": {
+    "passed": 338,
+    "skipped": 0,
+    "warnings": 32
+  },
+  "note": "Browser checks verify functionality and presentation, not scientific predictive validity."
+}

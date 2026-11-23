@@ -5,6 +5,26 @@ choice model, reward/feedback learning, and masked cognitive-bias and intensity
 heads. Person 5's shared-model workflow is documented in
 [the integration guide](docs/person5_integration.md).
 
+## Demonstrate the completed project
+
+Double-click **Launch_BiasFormer.bat** to open the trained local demonstration.
+It includes real held-out participant examples, live choice/reward predictions,
+confirmation and overconfidence assessments, controlled feedback masking, and
+the saved checkpoint's measured evaluation. The demonstration checkpoint uses a
+frozen pretrained ModernBERT-base encoder with trained prediction heads on a
+declared real-data CPU cohort.
+
+On a new checkout, run **Prepare_BiasFormer.bat** once to install dependencies and
+reproduce the data, training, evaluation and demo bundle. A distributed archive
+can include the trained bundle, allowing preparation to verify that model without
+downloading the raw corpus or retraining. The initial build requires internet and
+CPU time; an already prepared demonstration runs locally without internet.
+
+See [the five-minute demo guide](docs/DEMO_GUIDE.md) and
+[the final measured project report](docs/FINAL_PROJECT.md).
+
+## Integration software checks
+
 ```powershell
 python -m pip install -r requirements-integration.txt
 python -m biasformer.integrate smoke --out output/person5/smoke

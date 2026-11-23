@@ -214,6 +214,12 @@ causality or significance for every bias output.
 
 ## Validation and remaining experimental work
 
+The final demonstration now has a real-data frozen-backbone checkpoint and
+held-out evaluation, documented in [FINAL_PROJECT.md](FINAL_PROJECT.md). Use
+[DEMO_GUIDE.md](DEMO_GUIDE.md) for one-click launch and the presentation walkthrough.
+The historical notes below describe the initial integration checkpoint; the
+missing local artifacts were subsequently reproduced for the final CPU cohort.
+
 The validation record is in [person5_validation.md](person5_validation.md).
 It distinguishes offline integration tests, real-source parser checks and actual
 trained-model results. The reviewed repository does not supply Person 2's trained

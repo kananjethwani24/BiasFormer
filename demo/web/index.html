@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BiasFormer · Behavioral decision lab</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<aside class="sidebar">
+ <a class="brand" href="/" aria-label="BiasFormer home"><span class="brand-icon">B<span>ƒ</span></span><span>BiasFormer<small>BEHAVIORAL LAB</small></span></a>
+ <div class="sidebar-label">WORKSPACE</div>
+ <nav aria-label="Main navigation">
+  <button class="nav active" data-view="lab"><span>◉</span> Live laboratory</button>
+  <button class="nav" data-view="evaluation"><span>▥</span> Evaluation</button>
+  <button class="nav" data-view="architecture"><span>▧</span> Architecture</button>
+  <button class="nav" data-view="guide"><span>▤</span> Demo guide</button>
+ </nav>
+ <div class="sidebar-note"><span class="small-kicker">THE RESEARCH QUESTION</span><p>How does past feedback shape the next human decision?</p><div class="line"></div><small>Psych-101 · Participant-held-out evaluation</small></div>
+ <div class="sidebar-bottom"><span class="ready-dot"></span><span id="server-state">Connecting to model</span><small id="checkpoint">LOCAL INFERENCE</small></div>
+</aside>
+<main>
+ <header class="topbar"><div><span class="crumb">Research workspace</span><span class="slash">/</span><span id="current-page">Live laboratory</span></div><span class="local-pill">LOCAL RESEARCH DEMO</span></header>
+ <section id="view-lab" class="view">
+  <div class="page-heading"><div class="eyebrow">FROM EXPERIENCE TO DECISION</div><h1>A decision, in context.</h1><p>Explore how a shared Transformer reads behavioral history and predicts what comes next.</p></div>
+  <div class="summary-strip"><div><span class="mini-icon">◈</span><span><small>SHARED ENCODER</small><strong>ModernBERT-base</strong></span></div><div><span class="mini-icon">▦</span><span><small>DATA SOURCE</small><strong>Real Psych-101 participants</strong></span></div><div><span class="mini-icon">⊙</span><span><small>EVALUATION</small><strong>Participant-held-out</strong></span></div></div>
+  <div class="workspace-grid">
+   <div class="input-column">
+    <article class="card scenario-card"><div class="card-heading"><div><span class="eyebrow">INPUT</span><h2>Choose an example</h2></div><span class="tag">HELD-OUT DATA</span></div>
+     <div class="tabs" role="tablist" aria-label="Example type"><button class="tab active" data-kind="choice" role="tab" aria-selected="true">Sequential choice</button><button class="tab" data-kind="assessment" role="tab" aria-selected="false">Bias assessment</button></div>
+     <label class="field-label" for="example-select">Participant scenario</label><select id="example-select" aria-label="Participant scenario"><option>Loading examples…</option></select>
+     <div id="scenario-content" class="scenario-content"><p class="muted">Preparing the real-data examples.</p></div>
+     <button id="predict-button" class="primary" disabled><span class="button-symbol">✦</span><span>Run prediction</span></button>
+     <p id="input-footnote" class="input-footnote">Only information available to this prediction is encoded. Current answer and outcome stay hidden.</p>
+    </article>
+    <article class="card history-card"><div class="card-heading"><div><span class="eyebrow">CONTEXT</span><h2 id="context-heading">Recent experience</h2></div><span id="history-count" class="count-pill">0 trials</span></div><div id="history-content"></div></article>
+   </div>
+   <div class="output-column">
+    <article class="card prediction-card"><div class="card-heading"><div><span class="eyebrow">MODEL OUTPUT</span><h2 id="output-heading">Next-choice prediction</h2></div><span id="prediction-state" class="tag neutral">AWAITING INPUT</span></div>
+     <div id="prediction-content" class="empty-state" aria-live="polite"><div class="empty-symbol">◌</div><h3>The next decision starts here.</h3><p>Select a real participant example, then run the model to see its predictions.</p></div>
+     <div id="execution-meta" class="execution-meta" hidden></div>
+    </article>
+    <article class="card feedback-card"><div class="card-heading"><div><span class="eyebrow">CONTROLLED COMPARISON</span><h2>Does feedback change the prediction?</h2></div><span class="tag amber">INTERVENTION</span></div><p class="muted">Keep the decision and actions fixed. Hide only the most recent chosen reward, then compare the model’s probabilities.</p><button id="feedback-button" class="secondary" disabled>Hide previous reward</button><div id="feedback-content" class="feedback-content" aria-live="polite"><p class="subtle">Run an eligible sequential-choice example to begin.</p></div></article>
+   </div>
+  </div>
+  <div id="live-error" class="error-banner" role="alert" hidden></div>
+ </section>
+ <section id="view-evaluation" class="view" hidden><div class="page-heading"><div class="eyebrow">MEASURED ON UNSEEN PARTICIPANTS</div><h1>Evidence behind the predictions.</h1><p>Results from this saved checkpoint, with the dataset size and training profile visible.</p></div><div id="evaluation-content"></div></section>
+ <section id="view-architecture" class="view" hidden><div class="page-heading"><div class="eyebrow">ONE BACKBONE · MULTIPLE OBJECTIVES</div><h1>How BiasFormer works.</h1><p>Behavioral context becomes a shared representation for decisions, feedback, and assessable cognitive biases.</p></div>
+  <article class="card architecture-card"><div class="pipeline"><div class="pipeline-stage"><span>01</span><h3>Psych-101</h3><p>Existing human experiments<br>Preserved participant splits</p></div><div class="connector"></div><div class="pipeline-stage"><span>02</span><h3>Legal context</h3><p>Instructions, state, options<br>Earlier actions and outcomes</p></div><div class="connector"></div><div class="pipeline-stage accent-stage"><span>03</span><h3>ModernBERT-base</h3><p>Shared role-aware encoder<br>Current-decision representation</p></div></div><div class="head-grid"><div><span class="head-icon">◴</span><h3>Choice</h3><p>Probabilities over available actions</p></div><div><span class="head-icon">⌁</span><h3>Reward</h3><p>Expected immediate observed reward</p></div><div><span class="head-icon">◈</span><h3>Bias type</h3><p>Masked multi-label classification</p></div><div><span class="head-icon">▥</span><h3>Intensity</h3><p>Ordinal levels from zero to four</p></div></div></article>
+  <div class="two-cards"><article class="card"><span class="eyebrow">TRAINING PROFILE</span><h2>A practical CPU deployment</h2><p>The demonstrated checkpoint uses the real pretrained ModernBERT-base encoder, frozen during head training. Balanced task sampling trains choice, reward, confirmation, and overconfidence outputs. Each task uses only its permitted observations and available labels.</p><p>The full integration also supports shared-encoder fine-tuning on suitable hardware.</p></article><article class="card"><span class="eyebrow">VALIDITY BY DESIGN</span><h2>What remains separate</h2><p>Trial predictions use earlier history. Participant bias assessments use separate permitted measurements. Missing labels are masked; they are never treated as negative examples.</p><p>Anchoring and framing have no validated individual labels here. Their outputs are shown as unavailable. Recurrent memory is optional and is not part of this checkpoint.</p></article></div>
+ </section>
+ <section id="view-guide" class="view" hidden><div class="page-heading"><div class="eyebrow">A FIVE-MINUTE WALKTHROUGH</div><h1>Ready for the demonstration.</h1><p>A concise route through the problem, the model, and the evidence.</p></div><article class="card guide-card"><ol><li><div><h3>Introduce the question</h3><p>BiasFormer studies whether human sequential choices can be modeled from instructions, available options, previous actions, and feedback.</p></div><span>30 sec</span></li><li><div><h3>Run a real next-choice example</h3><p>In Live laboratory, select a scenario and run a prediction. Explain the two probabilities and the expected immediate reward. The recorded human answer is revealed only after inference.</p></div><span>60 sec</span></li><li><div><h3>Change the feedback</h3><p>Use Hide previous reward. The current task and past actions stay fixed. Explain the probability change and JS divergence; greater sensitivity alone does not mean better prediction.</p></div><span>60 sec</span></li><li><div><h3>Demonstrate a bias assessment</h3><p>Switch to Bias assessment. Show confirmation or overconfidence using its allowed observations. Explain why anchoring and framing remain unavailable.</p></div><span>60 sec</span></li><li><div><h3>Close with the evidence</h3><p>Open Evaluation and Architecture. State the cohort size, participant separation, frozen-backbone training profile, baselines, and the limits of these measured results.</p></div><span>90 sec</span></li></ol></article><article class="card"><span class="eyebrow">IF ASKED</span><h2>What can we claim?</h2><p>This is a working, trained research prototype with a shared ModernBERT encoder, task-specific heads, feedback interventions, and reproducible held-out evaluation on a defined real-data cohort. It does not establish human diagnosis, causal feedback effects, or performance over the entire Psych-101 corpus.</p></article></section>
+ <footer>BiasFormer <span>Feedback-aware modeling of human sequential decisions</span><span class="footer-right">Team 50 · Experiential Learning</span></footer>
+</main><script src="/app.js"></script></body></html>

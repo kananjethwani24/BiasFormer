@@ -53,6 +53,11 @@ class BiasFormer(nn.Module):
         return dict(choice_logits=logits, reward=self.reward_head.selected(pooled),
                     bias=self.bias_head(pooled), pooled=pooled)
 
+    def from_pooled(self, pooled):
+        """Same heads on cached representations from a frozen shared encoder."""
+        return dict(choice_logits=self.choice_model.head(pooled),
+                    reward=self.reward_head.selected(pooled), bias=self.bias_head(pooled), pooled=pooled)
+
     def objective(self, outputs, batch, modified_logits=None, pair_mask=None):
         cm = batch["choice_mask"]
         losses = {"choice": nn.functional.cross_entropy(outputs["choice_logits"][cm], batch["choices"][cm])

@@ -1,0 +1,55 @@
+{
+  "status": "REAL DATA: CPU demonstration cohort; frozen pretrained ModernBERT-base",
+  "seed": 42,
+  "max_history": 2,
+  "max_length": 1024,
+  "split_policy": "Person 1 algorithm on full source experiment populations before fixed-seed subsampling",
+  "counts": {
+    "train": 667,
+    "val": 168,
+    "test": 167
+  },
+  "excluded_overlength": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+  },
+  "participants": {
+    "train": 379,
+    "val": 96,
+    "test": 95
+  },
+  "label_counts": {
+    "train": {
+      "anchoring": 0,
+      "framing": 0,
+      "confirmation": 27,
+      "overconfidence": 256
+    },
+    "val": {
+      "anchoring": 0,
+      "framing": 0,
+      "confirmation": 8,
+      "overconfidence": 64
+    },
+    "test": {
+      "anchoring": 0,
+      "framing": 0,
+      "confirmation": 7,
+      "overconfidence": 64
+    }
+  },
+  "source_sha256": {
+    "psych101": "7a370a94084acd6f73f20d6559214683cfadcab8a1f69e369df285ba75ccef01",
+    "jansen_participants": "52b400f05364d66e27b63c814c714b637fa9f0e8f1f996175ebd98c948fc8c56"
+  },
+  "sha256": {
+    "train": "204bfa395c9d7f06789f118765e0fb3a3084c55cdbfd37914d6e33f0c1765752",
+    "val": "5a69f93124b76b890ccd8a9cad6dd90156e169b1c25721001a1a1d1a31645d7a",
+    "test": "373cadde423e0d90958266ed155d6aa0260bd8411c6d9d96780ab7dd1518629c"
+  },
+  "aux_sha256": {
+    "participant_histories.jsonl": "cce32e1871280afa6af89320d3066bdc632f23caf49689642fd5697cdb5ef0d6",
+    "split_manifest.json": "4f777a82909f0c78f1939ca2ab2652754cdf96667d24223e1bb015b8b4058846"
+  }
+}

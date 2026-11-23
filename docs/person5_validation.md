@@ -1,5 +1,10 @@
 # Person 5 validation record
 
+This records the initial integration verification. The final delivery adds a
+trained real-data demonstration, complete dependencies, 338 passing tests with
+no skips, and live inference checks. Its current results and scope are recorded
+in [FINAL_PROJECT.md](FINAL_PROJECT.md).
+
 Validated on 23 November 2026 in Windows with Python 3.13.0, PyTorch 2.15.0+cpu
 and Transformers 4.57.6. Exact installed versions are recorded in
 `requirements-person5-lock.txt`. No CUDA device was available.

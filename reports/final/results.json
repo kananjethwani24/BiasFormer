@@ -1,0 +1,1490 @@
+{
+  "dataset": {
+    "status": "REAL DATA: CPU demonstration cohort; frozen pretrained ModernBERT-base",
+    "seed": 42,
+    "max_history": 2,
+    "max_length": 1024,
+    "split_policy": "Person 1 algorithm on full source experiment populations before fixed-seed subsampling",
+    "counts": {
+      "train": 667,
+      "val": 168,
+      "test": 167
+    },
+    "excluded_overlength": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "participants": {
+      "train": 379,
+      "val": 96,
+      "test": 95
+    },
+    "label_counts": {
+      "train": {
+        "anchoring": 0,
+        "framing": 0,
+        "confirmation": 27,
+        "overconfidence": 256
+      },
+      "val": {
+        "anchoring": 0,
+        "framing": 0,
+        "confirmation": 8,
+        "overconfidence": 64
+      },
+      "test": {
+        "anchoring": 0,
+        "framing": 0,
+        "confirmation": 7,
+        "overconfidence": 64
+      }
+    },
+    "source_sha256": {
+      "psych101": "7a370a94084acd6f73f20d6559214683cfadcab8a1f69e369df285ba75ccef01",
+      "jansen_participants": "52b400f05364d66e27b63c814c714b637fa9f0e8f1f996175ebd98c948fc8c56"
+    },
+    "sha256": {
+      "train": "204bfa395c9d7f06789f118765e0fb3a3084c55cdbfd37914d6e33f0c1765752",
+      "val": "5a69f93124b76b890ccd8a9cad6dd90156e169b1c25721001a1a1d1a31645d7a",
+      "test": "373cadde423e0d90958266ed155d6aa0260bd8411c6d9d96780ab7dd1518629c"
+    },
+    "aux_sha256": {
+      "participant_histories.jsonl": "cce32e1871280afa6af89320d3066bdc632f23caf49689642fd5697cdb5ef0d6",
+      "split_manifest.json": "4f777a82909f0c78f1939ca2ab2652754cdf96667d24223e1bb015b8b4058846"
+    }
+  },
+  "test": {
+    "split": "test",
+    "status": "Real-data CPU demonstration cohort; frozen pretrained ModernBERT-base",
+    "overall": {
+      "samples": 167,
+      "participants": 95,
+      "choice": {
+        "n": 96,
+        "accuracy": 0.6041666666666666,
+        "nll": 0.6630044382390586,
+        "brier": 0.4685657889914803,
+        "uniform_baseline": {
+          "nll": 0.6931471805599453,
+          "brier": 0.5
+        },
+        "participant_bootstrap_ci95": {
+          "accuracy": [
+            0.4791666666666667,
+            0.71875
+          ],
+          "nll": [
+            0.5897359033696111,
+            0.7327814328958921
+          ],
+          "brier": [
+            0.402037368263189,
+            0.5319951002625427
+          ]
+        }
+      },
+      "reward": {
+        "n": 77,
+        "mse": 313.1801070352554,
+        "mae": 12.19049764608408
+      },
+      "bias": {
+        "anchoring": {
+          "classification": {
+            "n": 0,
+            "status": "unassessable"
+          },
+          "intensity": {
+            "n": 0,
+            "status": "unassessable"
+          }
+        },
+        "framing": {
+          "classification": {
+            "n": 0,
+            "status": "unassessable"
+          },
+          "intensity": {
+            "n": 0,
+            "status": "unassessable"
+          }
+        },
+        "confirmation": {
+          "classification": {
+            "n_valid": 7,
+            "positive_rate": 0.8571428571428571,
+            "accuracy": 0.8571428571428571,
+            "balanced_accuracy": 0.5,
+            "auroc": 0.0,
+            "brier": 0.15514824138768596,
+            "warning": null,
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.9230769230769231,
+            "macro_f1": 0.46153846153846156
+          },
+          "intensity": {
+            "n_valid": 7,
+            "mae": 1.1428571428571428,
+            "exact_accuracy": 0.42857142857142855,
+            "within_one_accuracy": 0.7142857142857143,
+            "quadratic_weighted_kappa": -0.06944444444444464,
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                2,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "warning": null,
+            "correlation": {
+              "n": 7,
+              "pearson": -0.17503501050350123,
+              "spearman": -0.07562376774775251,
+              "status": "descriptive_only"
+            }
+          }
+        },
+        "overconfidence": {
+          "classification": {
+            "n_valid": 64,
+            "positive_rate": 0.703125,
+            "accuracy": 0.703125,
+            "balanced_accuracy": 0.5,
+            "auroc": 0.439766081871345,
+            "brier": 0.21304821125927187,
+            "warning": null,
+            "precision": 0.703125,
+            "recall": 1.0,
+            "f1": 0.8256880733944955,
+            "macro_f1": 0.41284403669724773
+          },
+          "intensity": {
+            "n_valid": 64,
+            "mae": 1.234375,
+            "exact_accuracy": 0.171875,
+            "within_one_accuracy": 0.625,
+            "quadratic_weighted_kappa": 0.021295876755777043,
+            "confusion_matrix": [
+              [
+                0,
+                7,
+                12,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                5,
+                1,
+                0
+              ],
+              [
+                0,
+                7,
+                8,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                10,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                5,
+                0,
+                0
+              ]
+            ],
+            "warning": null,
+            "correlation": {
+              "n": 64,
+              "pearson": 0.03288465811748434,
+              "spearman": 0.042178547097690436,
+              "status": "descriptive_only"
+            }
+          }
+        }
+      }
+    },
+    "per_experiment": {
+      "peterson2021using/exp1.csv": {
+        "samples": 96,
+        "participants": 24,
+        "choice": {
+          "n": 96,
+          "accuracy": 0.6041666666666666,
+          "nll": 0.6630044382390586,
+          "brier": 0.4685657889914803,
+          "uniform_baseline": {
+            "nll": 0.6931471805599453,
+            "brier": 0.5
+          },
+          "participant_bootstrap_ci95": {
+            "accuracy": [
+              0.4791666666666667,
+              0.71875
+            ],
+            "nll": [
+              0.5897359033696111,
+              0.7327814328958921
+            ],
+            "brier": [
+              0.402037368263189,
+              0.5319951002625427
+            ]
+          }
+        },
+        "reward": {
+          "n": 77,
+          "mse": 313.1801070352554,
+          "mae": 12.19049764608408
+        },
+        "bias": {
+          "anchoring": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "framing": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "confirmation": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "overconfidence": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          }
+        }
+      },
+      "jansen2021dunningkruger/exp1.csv": {
+        "samples": 64,
+        "participants": 64,
+        "bias": {
+          "anchoring": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "framing": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "confirmation": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "overconfidence": {
+            "classification": {
+              "n_valid": 64,
+              "positive_rate": 0.703125,
+              "accuracy": 0.703125,
+              "balanced_accuracy": 0.5,
+              "auroc": 0.439766081871345,
+              "brier": 0.21304821125927187,
+              "warning": null,
+              "precision": 0.703125,
+              "recall": 1.0,
+              "f1": 0.8256880733944955,
+              "macro_f1": 0.41284403669724773
+            },
+            "intensity": {
+              "n_valid": 64,
+              "mae": 1.234375,
+              "exact_accuracy": 0.171875,
+              "within_one_accuracy": 0.625,
+              "quadratic_weighted_kappa": 0.021295876755777043,
+              "confusion_matrix": [
+                [
+                  0,
+                  7,
+                  12,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  3,
+                  5,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  7,
+                  8,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  4,
+                  10,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  5,
+                  0,
+                  0
+                ]
+              ],
+              "warning": null,
+              "correlation": {
+                "n": 64,
+                "pearson": 0.03288465811748434,
+                "spearman": 0.042178547097690436,
+                "status": "descriptive_only"
+              }
+            }
+          }
+        }
+      },
+      "garcia2023experiential/exp1.csv": {
+        "samples": 1,
+        "participants": 1,
+        "bias": {
+          "anchoring": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "framing": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "confirmation": {
+            "classification": {
+              "n_valid": 1,
+              "warning": "only 1 valid labels"
+            },
+            "intensity": {
+              "n_valid": 1,
+              "warning": "only 1 valid labels",
+              "correlation": {
+                "n": 1,
+                "pearson": null,
+                "spearman": null,
+                "status": "insufficient_samples"
+              }
+            }
+          },
+          "overconfidence": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          }
+        }
+      },
+      "garcia2023experiential/exp2.csv": {
+        "samples": 2,
+        "participants": 2,
+        "bias": {
+          "anchoring": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "framing": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "confirmation": {
+            "classification": {
+              "n_valid": 2,
+              "warning": "only 2 valid labels"
+            },
+            "intensity": {
+              "n_valid": 2,
+              "warning": "only 2 valid labels",
+              "correlation": {
+                "n": 2,
+                "pearson": null,
+                "spearman": null,
+                "status": "insufficient_samples"
+              }
+            }
+          },
+          "overconfidence": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          }
+        }
+      },
+      "garcia2023experiential/exp3.csv": {
+        "samples": 2,
+        "participants": 2,
+        "bias": {
+          "anchoring": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "framing": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "confirmation": {
+            "classification": {
+              "n_valid": 2,
+              "warning": "only 2 valid labels"
+            },
+            "intensity": {
+              "n_valid": 2,
+              "warning": "only 2 valid labels",
+              "correlation": {
+                "n": 2,
+                "pearson": null,
+                "spearman": null,
+                "status": "insufficient_samples"
+              }
+            }
+          },
+          "overconfidence": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          }
+        }
+      },
+      "garcia2023experiential/exp4.csv": {
+        "samples": 2,
+        "participants": 2,
+        "bias": {
+          "anchoring": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "framing": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "confirmation": {
+            "classification": {
+              "n_valid": 2,
+              "warning": "only 2 valid labels"
+            },
+            "intensity": {
+              "n_valid": 2,
+              "warning": "only 2 valid labels",
+              "correlation": {
+                "n": 2,
+                "pearson": null,
+                "spearman": null,
+                "status": "insufficient_samples"
+              }
+            }
+          },
+          "overconfidence": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          }
+        }
+      }
+    },
+    "trained_tasks": [
+      "bias:confirmation",
+      "bias:overconfidence",
+      "choice",
+      "intensity:confirmation",
+      "intensity:overconfidence",
+      "reward"
+    ],
+    "behavior": {
+      "conditions": {
+        "peterson2021using/exp1.csv": {
+          "positive_reward_stay": {
+            "n": 49,
+            "participants": 22,
+            "observed": 0.8163265306122449,
+            "predicted": 0.5884058134896415,
+            "participant_macro_observed": 0.8409090909090907,
+            "participant_macro_predicted": 0.6076536623365951
+          },
+          "negative_reward_shift": {
+            "n": 12,
+            "participants": 12,
+            "observed": 0.4166666666666667,
+            "predicted": 0.4397291789452235,
+            "participant_macro_observed": 0.4166666666666667,
+            "participant_macro_predicted": 0.4397291789452235
+          }
+        }
+      },
+      "definition": "Reward >0 and <0; zeros excluded. Option identity uses descriptions, and unavailable prior options are excluded. These are operational reward-sign summaries.",
+      "reversal_adaptation": {
+        "status": "not_assessable",
+        "reason": "No annotated reversal boundaries supplied."
+      }
+    }
+  },
+  "validation": {
+    "split": "val",
+    "status": "Real-data CPU demonstration cohort; frozen pretrained ModernBERT-base",
+    "overall": {
+      "samples": 168,
+      "participants": 96,
+      "choice": {
+        "n": 96,
+        "accuracy": 0.625,
+        "nll": 0.6438428138486696,
+        "brier": 0.4508686503565122,
+        "uniform_baseline": {
+          "nll": 0.6931471805599453,
+          "brier": 0.5
+        },
+        "participant_bootstrap_ci95": {
+          "accuracy": [
+            0.5416666666666666,
+            0.7083333333333334
+          ],
+          "nll": [
+            0.596954077462155,
+            0.6844097959530935
+          ],
+          "brier": [
+            0.40740661999715666,
+            0.4884757619423694
+          ]
+        }
+      },
+      "reward": {
+        "n": 68,
+        "mse": 181.64460973418184,
+        "mae": 9.78598928451538
+      },
+      "bias": {
+        "anchoring": {
+          "classification": {
+            "n": 0,
+            "status": "unassessable"
+          },
+          "intensity": {
+            "n": 0,
+            "status": "unassessable"
+          }
+        },
+        "framing": {
+          "classification": {
+            "n": 0,
+            "status": "unassessable"
+          },
+          "intensity": {
+            "n": 0,
+            "status": "unassessable"
+          }
+        },
+        "confirmation": {
+          "classification": {
+            "n_valid": 8,
+            "positive_rate": 1.0,
+            "accuracy": 1.0,
+            "balanced_accuracy": null,
+            "auroc": null,
+            "brier": 0.036267458064231484,
+            "warning": null,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "macro_f1": 0.5
+          },
+          "intensity": {
+            "n_valid": 8,
+            "mae": 1.0,
+            "exact_accuracy": 0.375,
+            "within_one_accuracy": 0.875,
+            "quadratic_weighted_kappa": -0.03896103896103886,
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                2,
+                2
+              ]
+            ],
+            "warning": null,
+            "correlation": {
+              "n": 8,
+              "pearson": -0.07632327769721765,
+              "spearman": 0.05923488777590925,
+              "status": "descriptive_only"
+            }
+          }
+        },
+        "overconfidence": {
+          "classification": {
+            "n_valid": 64,
+            "positive_rate": 0.65625,
+            "accuracy": 0.65625,
+            "balanced_accuracy": 0.5,
+            "auroc": 0.6904761904761905,
+            "brier": 0.21558062976667342,
+            "warning": null,
+            "precision": 0.65625,
+            "recall": 1.0,
+            "f1": 0.7924528301886793,
+            "macro_f1": 0.39622641509433965
+          },
+          "intensity": {
+            "n_valid": 64,
+            "mae": 1.203125,
+            "exact_accuracy": 0.203125,
+            "within_one_accuracy": 0.59375,
+            "quadratic_weighted_kappa": 0.16504854368932043,
+            "confusion_matrix": [
+              [
+                0,
+                9,
+                13,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                3,
+                0,
+                0
+              ],
+              [
+                0,
+                5,
+                11,
+                1,
+                0
+              ],
+              [
+                0,
+                3,
+                7,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0,
+                0
+              ]
+            ],
+            "warning": null,
+            "correlation": {
+              "n": 64,
+              "pearson": 0.27086307578176183,
+              "spearman": 0.27133051709538425,
+              "status": "descriptive_only"
+            }
+          }
+        }
+      }
+    },
+    "per_experiment": {
+      "peterson2021using/exp1.csv": {
+        "samples": 96,
+        "participants": 24,
+        "choice": {
+          "n": 96,
+          "accuracy": 0.625,
+          "nll": 0.6438428138486696,
+          "brier": 0.4508686503565122,
+          "uniform_baseline": {
+            "nll": 0.6931471805599453,
+            "brier": 0.5
+          },
+          "participant_bootstrap_ci95": {
+            "accuracy": [
+              0.5416666666666666,
+              0.7083333333333334
+            ],
+            "nll": [
+              0.596954077462155,
+              0.6844097959530935
+            ],
+            "brier": [
+              0.40740661999715666,
+              0.4884757619423694
+            ]
+          }
+        },
+        "reward": {
+          "n": 68,
+          "mse": 181.64460973418184,
+          "mae": 9.78598928451538
+        },
+        "bias": {
+          "anchoring": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "framing": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "confirmation": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "overconfidence": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          }
+        }
+      },
+      "jansen2021dunningkruger/exp1.csv": {
+        "samples": 64,
+        "participants": 64,
+        "bias": {
+          "anchoring": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "framing": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "confirmation": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "overconfidence": {
+            "classification": {
+              "n_valid": 64,
+              "positive_rate": 0.65625,
+              "accuracy": 0.65625,
+              "balanced_accuracy": 0.5,
+              "auroc": 0.6904761904761905,
+              "brier": 0.21558062976667342,
+              "warning": null,
+              "precision": 0.65625,
+              "recall": 1.0,
+              "f1": 0.7924528301886793,
+              "macro_f1": 0.39622641509433965
+            },
+            "intensity": {
+              "n_valid": 64,
+              "mae": 1.203125,
+              "exact_accuracy": 0.203125,
+              "within_one_accuracy": 0.59375,
+              "quadratic_weighted_kappa": 0.16504854368932043,
+              "confusion_matrix": [
+                [
+                  0,
+                  9,
+                  13,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  5,
+                  11,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  3,
+                  7,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  10,
+                  0,
+                  0
+                ]
+              ],
+              "warning": null,
+              "correlation": {
+                "n": 64,
+                "pearson": 0.27086307578176183,
+                "spearman": 0.27133051709538425,
+                "status": "descriptive_only"
+              }
+            }
+          }
+        }
+      },
+      "garcia2023experiential/exp1.csv": {
+        "samples": 2,
+        "participants": 2,
+        "bias": {
+          "anchoring": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "framing": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "confirmation": {
+            "classification": {
+              "n_valid": 2,
+              "warning": "only 2 valid labels"
+            },
+            "intensity": {
+              "n_valid": 2,
+              "warning": "only 2 valid labels",
+              "correlation": {
+                "n": 2,
+                "pearson": null,
+                "spearman": null,
+                "status": "insufficient_samples"
+              }
+            }
+          },
+          "overconfidence": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          }
+        }
+      },
+      "garcia2023experiential/exp2.csv": {
+        "samples": 2,
+        "participants": 2,
+        "bias": {
+          "anchoring": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "framing": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "confirmation": {
+            "classification": {
+              "n_valid": 2,
+              "warning": "only 2 valid labels"
+            },
+            "intensity": {
+              "n_valid": 2,
+              "warning": "only 2 valid labels",
+              "correlation": {
+                "n": 2,
+                "pearson": null,
+                "spearman": null,
+                "status": "insufficient_samples"
+              }
+            }
+          },
+          "overconfidence": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          }
+        }
+      },
+      "garcia2023experiential/exp3.csv": {
+        "samples": 2,
+        "participants": 2,
+        "bias": {
+          "anchoring": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "framing": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "confirmation": {
+            "classification": {
+              "n_valid": 2,
+              "warning": "only 2 valid labels"
+            },
+            "intensity": {
+              "n_valid": 2,
+              "warning": "only 2 valid labels",
+              "correlation": {
+                "n": 2,
+                "pearson": null,
+                "spearman": null,
+                "status": "insufficient_samples"
+              }
+            }
+          },
+          "overconfidence": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          }
+        }
+      },
+      "garcia2023experiential/exp4.csv": {
+        "samples": 2,
+        "participants": 2,
+        "bias": {
+          "anchoring": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "framing": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          },
+          "confirmation": {
+            "classification": {
+              "n_valid": 2,
+              "warning": "only 2 valid labels"
+            },
+            "intensity": {
+              "n_valid": 2,
+              "warning": "only 2 valid labels",
+              "correlation": {
+                "n": 2,
+                "pearson": null,
+                "spearman": null,
+                "status": "insufficient_samples"
+              }
+            }
+          },
+          "overconfidence": {
+            "classification": {
+              "n": 0,
+              "status": "unassessable"
+            },
+            "intensity": {
+              "n": 0,
+              "status": "unassessable"
+            }
+          }
+        }
+      }
+    },
+    "trained_tasks": [
+      "bias:confirmation",
+      "bias:overconfidence",
+      "choice",
+      "intensity:confirmation",
+      "intensity:overconfidence",
+      "reward"
+    ],
+    "behavior": {
+      "conditions": {
+        "peterson2021using/exp1.csv": {
+          "positive_reward_stay": {
+            "n": 38,
+            "participants": 17,
+            "observed": 0.868421052631579,
+            "predicted": 0.5545935905293414,
+            "participant_macro_observed": 0.8676470588235294,
+            "participant_macro_predicted": 0.5625361027378663
+          },
+          "negative_reward_shift": {
+            "n": 12,
+            "participants": 11,
+            "observed": 0.25,
+            "predicted": 0.4596329927444458,
+            "participant_macro_observed": 0.22727272727272727,
+            "participant_macro_predicted": 0.45608898319981317
+          }
+        }
+      },
+      "definition": "Reward >0 and <0; zeros excluded. Option identity uses descriptions, and unavailable prior options are excluded. These are operational reward-sign summaries.",
+      "reversal_adaptation": {
+        "status": "not_assessable",
+        "reason": "No annotated reversal boundaries supplied."
+      }
+    }
+  },
+  "baselines": {
+    "per_experiment": {
+      "peterson2021using/exp1.csv": {
+        "training_reward_mean": 12.925,
+        "training_reward_scale": 19.827049074433642,
+        "q_fit": {
+          "alpha": 0.1,
+          "beta": 0.01,
+          "initial": 0.0,
+          "train_nll": 0.6931486357800002,
+          "n": 384
+        },
+        "repeat_probabilities": {
+          "repeat_option": 0.778125,
+          "repeat_key": 0.7407407407407407
+        },
+        "q_semantics": "Q-learning/RW is one immediate-reward update, reset on option-description set change or trial gap.",
+        "reward_reference": "Training mean reward; Q chosen-action value is not compared to a scalar pre-decision reward head.",
+        "splits": {
+          "val": {
+            "uniform": {
+              "n": 96,
+              "accuracy": 0.4895833333333333,
+              "nll": 0.6931471805599453,
+              "brier": 0.5,
+              "uniform_baseline": {
+                "nll": 0.6931471805599453,
+                "brier": 0.5
+              }
+            },
+            "repeat_option": {
+              "n": 96,
+              "accuracy": 0.75,
+              "nll": 0.5306043803475645,
+              "brier": 0.3485341389973959,
+              "uniform_baseline": {
+                "nll": 0.6931471805599453,
+                "brier": 0.5
+              }
+            },
+            "repeat_key": {
+              "n": 96,
+              "accuracy": 0.7395833333333334,
+              "nll": 0.570748510827291,
+              "brier": 0.3827874942844079,
+              "uniform_baseline": {
+                "nll": 0.6931471805599453,
+                "brier": 0.5
+              }
+            },
+            "q_learning_rw": {
+              "n": 96,
+              "accuracy": 0.4895833333333333,
+              "nll": 0.6931484743800436,
+              "brier": 0.5000012938200917,
+              "uniform_baseline": {
+                "nll": 0.6931471805599453,
+                "brier": 0.5
+              }
+            },
+            "mean_reward": {
+              "n": 68,
+              "mse": 284.29091911764715,
+              "mae": 12.826470588235292
+            }
+          },
+          "test": {
+            "uniform": {
+              "n": 96,
+              "accuracy": 0.4479166666666667,
+              "nll": 0.6931471805599453,
+              "brier": 0.5,
+              "uniform_baseline": {
+                "nll": 0.6931471805599453,
+                "brier": 0.5
+              }
+            },
+            "repeat_option": {
+              "n": 96,
+              "accuracy": 0.6666666666666666,
+              "nll": 0.5952064727730614,
+              "brier": 0.40551717122395825,
+              "uniform_baseline": {
+                "nll": 0.6931471805599453,
+                "brier": 0.5
+              }
+            },
+            "repeat_key": {
+              "n": 96,
+              "accuracy": 0.6979166666666666,
+              "nll": 0.6103969057219275,
+              "brier": 0.41910293781435765,
+              "uniform_baseline": {
+                "nll": 0.6931471805599453,
+                "brier": 0.5
+              }
+            },
+            "q_learning_rw": {
+              "n": 96,
+              "accuracy": 0.4479166666666667,
+              "nll": 0.6931471805599453,
+              "brier": 0.5,
+              "uniform_baseline": {
+                "nll": 0.6931471805599453,
+                "brier": 0.5
+              }
+            },
+            "mean_reward": {
+              "n": 77,
+              "mse": 332.17120941558437,
+              "mae": 13.950324675324671
+            }
+          }
+        }
+      }
+    }
+  },
+  "vs_uniform": {
+    "n": 96,
+    "participants": 24,
+    "direction": "candidate minus baseline; positive accuracy and negative NLL/Brier favor candidate",
+    "differences": {
+      "accuracy": {
+        "mean": 0.15625,
+        "ci95": [
+          0.0,
+          0.3125
+        ]
+      },
+      "nll": {
+        "mean": -0.030142742320886633,
+        "ci95": [
+          -0.1034112771903342,
+          0.0396342523359468
+        ]
+      },
+      "brier": {
+        "mean": -0.03143421100851962,
+        "ci95": [
+          -0.09796263173681104,
+          0.031995100262542674
+        ]
+      }
+    }
+  },
+  "feedback": {
+    "n": 73,
+    "participants": 22,
+    "metrics": {
+      "js": 0.01811760663986206,
+      "chosen_probability_delta": -0.011826101690530777,
+      "absolute_chosen_probability_delta": 0.12253986299037933,
+      "l1": 0.24507972598075867,
+      "entropy_delta": 0.020151274278759956,
+      "argmax_changed": 0.31506848335266113
+    },
+    "participant_macro": {
+      "js": 0.01898149773478508,
+      "chosen_probability_delta": -0.021793486550450325,
+      "absolute_chosen_probability_delta": 0.12607015669345856,
+      "l1": 0.2521403133869171,
+      "entropy_delta": 0.02526582032442093,
+      "argmax_changed": 0.3068182170391083
+    },
+    "definition": "Mask only the most recent chosen reward; unchosen feedback can remain; greater sensitivity is not automatically better.",
+    "prediction_error_sensitivity": {
+      "n": 0,
+      "pearson": null,
+      "spearman": null,
+      "status": "insufficient_samples"
+    }
+  },
+  "training": {
+    "profile": "frozen pretrained ModernBERT-base; balanced task sampling; real data",
+    "best_epoch": 68,
+    "validation_score": 1.56205052983695,
+    "seed": 42,
+    "backbone": "answerdotai/ModernBERT-base",
+    "frozen_encoder": true,
+    "feedback_training_weight": 0.0,
+    "epochs_run": 83
+  },
+  "checkpoint_sha256": "2e91d8808702828f1669c4e051e9c260d9cd0642f71cd6ba7f310ca403ba48ce",
+  "verification": {
+    "live_cases": [
+      {
+        "kind": "choice",
+        "sample_id": "[\"peterson2021using/exp1.csv\", \"11461\", 48]",
+        "cached_live_agreement": true,
+        "repeated_input_identical": true
+      },
+      {
+        "kind": "assessment",
+        "sample_id": "[\"garcia2023experiential/exp1.csv\", \"16\", \"assessment\"]",
+        "cached_live_agreement": true,
+        "repeated_input_identical": true
+      },
+      {
+        "kind": "assessment",
+        "sample_id": "[\"jansen2021dunningkruger/exp1.csv\", \"1058\", \"assessment\"]",
+        "cached_live_agreement": true,
+        "repeated_input_identical": true
+      }
+    ],
+    "all_checks_passed": true
+  },
+  "scope": "Measured real-data CPU cohort. These are not full-corpus results or causal claims."
+}

@@ -1,0 +1,1170 @@
+[
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "11461",
+    "source_trial_id": 3,
+    "prediction_trial_id": 4,
+    "change": 0.21032124757766724,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"11461\", 4]",
+    "original_probabilities": [
+      0.6517772674560547,
+      0.3482227325439453
+    ],
+    "masked_probabilities": [
+      0.4414560794830322,
+      0.5585439801216125
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "11461",
+    "source_trial_id": 47,
+    "prediction_trial_id": 48,
+    "change": 0.13873329758644104,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"11461\", 48]",
+    "original_probabilities": [
+      0.528908371925354,
+      0.4710916578769684
+    ],
+    "masked_probabilities": [
+      0.39017507433891296,
+      0.6098249554634094
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "11461",
+    "source_trial_id": 52,
+    "prediction_trial_id": 53,
+    "change": 0.09151875972747803,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"11461\", 53]",
+    "original_probabilities": [
+      0.5337910056114197,
+      0.46620896458625793
+    ],
+    "masked_probabilities": [
+      0.6253097653388977,
+      0.3746902346611023
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "11461",
+    "source_trial_id": 66,
+    "prediction_trial_id": 67,
+    "change": 0.1462378203868866,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"11461\", 67]",
+    "original_probabilities": [
+      0.5075592994689941,
+      0.49244067072868347
+    ],
+    "masked_probabilities": [
+      0.36132150888442993,
+      0.6386784911155701
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "12343",
+    "source_trial_id": 9,
+    "prediction_trial_id": 10,
+    "change": 0.1445985585451126,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"12343\", 10]",
+    "original_probabilities": [
+      0.6222435832023621,
+      0.3777564465999603
+    ],
+    "masked_probabilities": [
+      0.7668421268463135,
+      0.23315788805484772
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "12343",
+    "source_trial_id": 53,
+    "prediction_trial_id": 54,
+    "change": 0.09161138534545898,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"12343\", 54]",
+    "original_probabilities": [
+      0.4442462921142578,
+      0.5557537078857422
+    ],
+    "masked_probabilities": [
+      0.35263490676879883,
+      0.6473650336265564
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "12343",
+    "source_trial_id": 66,
+    "prediction_trial_id": 67,
+    "change": 0.15767180919647217,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"12343\", 67]",
+    "original_probabilities": [
+      0.36210858821868896,
+      0.6378914713859558
+    ],
+    "masked_probabilities": [
+      0.5197802782058716,
+      0.48021966218948364
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "12343",
+    "source_trial_id": 71,
+    "prediction_trial_id": 72,
+    "change": 0.006760895252227783,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"12343\", 72]",
+    "original_probabilities": [
+      0.553345263004303,
+      0.446654736995697
+    ],
+    "masked_probabilities": [
+      0.5601061582565308,
+      0.43989384174346924
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "12617",
+    "source_trial_id": 6,
+    "prediction_trial_id": 7,
+    "change": 0.2268054485321045,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"12617\", 7]",
+    "original_probabilities": [
+      0.32281365990638733,
+      0.6771863698959351
+    ],
+    "masked_probabilities": [
+      0.5496190786361694,
+      0.45038092136383057
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "12617",
+    "source_trial_id": 8,
+    "prediction_trial_id": 9,
+    "change": 0.07596749067306519,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"12617\", 9]",
+    "original_probabilities": [
+      0.6024237871170044,
+      0.3975761830806732
+    ],
+    "masked_probabilities": [
+      0.6783912777900696,
+      0.3216087520122528
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "12617",
+    "source_trial_id": 23,
+    "prediction_trial_id": 24,
+    "change": 0.07977142930030823,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"12617\", 24]",
+    "original_probabilities": [
+      0.4660007059574127,
+      0.5339993238449097
+    ],
+    "masked_probabilities": [
+      0.545772135257721,
+      0.45422789454460144
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "12617",
+    "source_trial_id": 56,
+    "prediction_trial_id": 57,
+    "change": 0.11614492535591125,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"12617\", 57]",
+    "original_probabilities": [
+      0.5826719999313354,
+      0.41732802987098694
+    ],
+    "masked_probabilities": [
+      0.6988168954849243,
+      0.3011831045150757
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "13230",
+    "source_trial_id": 0,
+    "prediction_trial_id": 1,
+    "change": 0.028254568576812744,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"13230\", 1]",
+    "original_probabilities": [
+      0.6149644255638123,
+      0.38503557443618774
+    ],
+    "masked_probabilities": [
+      0.5867099165916443,
+      0.4132901430130005
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "13230",
+    "source_trial_id": 8,
+    "prediction_trial_id": 9,
+    "change": 0.12075620889663696,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"13230\", 9]",
+    "original_probabilities": [
+      0.46620649099349976,
+      0.5337934494018555
+    ],
+    "masked_probabilities": [
+      0.3454502820968628,
+      0.6545496582984924
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "13230",
+    "source_trial_id": 49,
+    "prediction_trial_id": 50,
+    "change": 0.06617611646652222,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"13230\", 50]",
+    "original_probabilities": [
+      0.6167587041854858,
+      0.38324129581451416
+    ],
+    "masked_probabilities": [
+      0.5505825877189636,
+      0.4494174122810364
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "13230",
+    "source_trial_id": 57,
+    "prediction_trial_id": 58,
+    "change": 0.170673668384552,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"13230\", 58]",
+    "original_probabilities": [
+      0.30633294582366943,
+      0.6936669945716858
+    ],
+    "masked_probabilities": [
+      0.47700661420822144,
+      0.5229933857917786
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "13567",
+    "source_trial_id": 25,
+    "prediction_trial_id": 26,
+    "change": 0.02845415472984314,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"13567\", 26]",
+    "original_probabilities": [
+      0.24601268768310547,
+      0.7539873123168945
+    ],
+    "masked_probabilities": [
+      0.2744668424129486,
+      0.7255331873893738
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "13567",
+    "source_trial_id": 28,
+    "prediction_trial_id": 29,
+    "change": 0.14738623797893524,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"13567\", 29]",
+    "original_probabilities": [
+      0.1759842485189438,
+      0.824015736579895
+    ],
+    "masked_probabilities": [
+      0.32337048649787903,
+      0.6766295433044434
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "13567",
+    "source_trial_id": 32,
+    "prediction_trial_id": 33,
+    "change": 0.05675393342971802,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"13567\", 33]",
+    "original_probabilities": [
+      0.42258206009864807,
+      0.5774179697036743
+    ],
+    "masked_probabilities": [
+      0.4793359041213989,
+      0.5206640362739563
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "13567",
+    "source_trial_id": 59,
+    "prediction_trial_id": 60,
+    "change": 0.22282063961029053,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"13567\", 60]",
+    "original_probabilities": [
+      0.480853408575058,
+      0.5191466212272644
+    ],
+    "masked_probabilities": [
+      0.25803276896476746,
+      0.7419672012329102
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "14430",
+    "source_trial_id": 19,
+    "prediction_trial_id": 20,
+    "change": 0.028220444917678833,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"14430\", 20]",
+    "original_probabilities": [
+      0.5560374855995178,
+      0.44396254420280457
+    ],
+    "masked_probabilities": [
+      0.5278170704841614,
+      0.4721829891204834
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "14430",
+    "source_trial_id": 28,
+    "prediction_trial_id": 29,
+    "change": 0.20572417974472046,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"14430\", 29]",
+    "original_probabilities": [
+      0.12620128691196442,
+      0.8737987875938416
+    ],
+    "masked_probabilities": [
+      0.3319254219532013,
+      0.6680746078491211
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "14430",
+    "source_trial_id": 33,
+    "prediction_trial_id": 34,
+    "change": 0.1705956757068634,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"14430\", 34]",
+    "original_probabilities": [
+      0.5563963651657104,
+      0.44360360503196716
+    ],
+    "masked_probabilities": [
+      0.38580068945884705,
+      0.6141992807388306
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "14430",
+    "source_trial_id": 60,
+    "prediction_trial_id": 61,
+    "change": 0.31661108136177063,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"14430\", 61]",
+    "original_probabilities": [
+      0.19431212544441223,
+      0.8056879043579102
+    ],
+    "masked_probabilities": [
+      0.5109231472015381,
+      0.4890768229961395
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "14655",
+    "source_trial_id": 1,
+    "prediction_trial_id": 2,
+    "change": 0.06554749608039856,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"14655\", 2]",
+    "original_probabilities": [
+      0.5800077319145203,
+      0.41999223828315735
+    ],
+    "masked_probabilities": [
+      0.5144602656364441,
+      0.4855397343635559
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "14655",
+    "source_trial_id": 4,
+    "prediction_trial_id": 5,
+    "change": 0.0033093690872192383,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"14655\", 5]",
+    "original_probabilities": [
+      0.6402419805526733,
+      0.35975804924964905
+    ],
+    "masked_probabilities": [
+      0.6435513496398926,
+      0.3564486801624298
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "14655",
+    "source_trial_id": 8,
+    "prediction_trial_id": 9,
+    "change": 0.3914036452770233,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"14655\", 9]",
+    "original_probabilities": [
+      0.3887466490268707,
+      0.6112533211708069
+    ],
+    "masked_probabilities": [
+      0.780150294303894,
+      0.21984970569610596
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "14655",
+    "source_trial_id": 31,
+    "prediction_trial_id": 32,
+    "change": 0.18645669519901276,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"14655\", 32]",
+    "original_probabilities": [
+      0.7519493699073792,
+      0.24805061519145966
+    ],
+    "masked_probabilities": [
+      0.5654926896095276,
+      0.4345073103904724
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "2088",
+    "source_trial_id": 45,
+    "prediction_trial_id": 46,
+    "change": 0.04011547565460205,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"2088\", 46]",
+    "original_probabilities": [
+      0.4713350534439087,
+      0.5286649465560913
+    ],
+    "masked_probabilities": [
+      0.43121957778930664,
+      0.5687804222106934
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "2088",
+    "source_trial_id": 49,
+    "prediction_trial_id": 50,
+    "change": 0.26336973905563354,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"2088\", 50]",
+    "original_probabilities": [
+      0.1973787397146225,
+      0.8026212453842163
+    ],
+    "masked_probabilities": [
+      0.46074846386909485,
+      0.5392515063285828
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "2088",
+    "source_trial_id": 62,
+    "prediction_trial_id": 63,
+    "change": 0.09366130828857422,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"2088\", 63]",
+    "original_probabilities": [
+      0.1921871453523636,
+      0.8078128099441528
+    ],
+    "masked_probabilities": [
+      0.2858484387397766,
+      0.7141515016555786
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "2203",
+    "source_trial_id": 0,
+    "prediction_trial_id": 1,
+    "change": 0.07446616888046265,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"2203\", 1]",
+    "original_probabilities": [
+      0.5310251116752625,
+      0.4689749479293823
+    ],
+    "masked_probabilities": [
+      0.6054911613464355,
+      0.3945087790489197
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "2203",
+    "source_trial_id": 17,
+    "prediction_trial_id": 18,
+    "change": 0.22736519575119019,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"2203\", 18]",
+    "original_probabilities": [
+      0.3794007897377014,
+      0.6205991506576538
+    ],
+    "masked_probabilities": [
+      0.6067659854888916,
+      0.3932340443134308
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "2203",
+    "source_trial_id": 53,
+    "prediction_trial_id": 54,
+    "change": 0.1161002516746521,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"2203\", 54]",
+    "original_probabilities": [
+      0.4371926784515381,
+      0.5628073215484619
+    ],
+    "masked_probabilities": [
+      0.5532929301261902,
+      0.4467070996761322
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "2414",
+    "source_trial_id": 28,
+    "prediction_trial_id": 29,
+    "change": 0.22739070653915405,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"2414\", 29]",
+    "original_probabilities": [
+      0.6705466508865356,
+      0.32945334911346436
+    ],
+    "masked_probabilities": [
+      0.4431559443473816,
+      0.5568440556526184
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "2414",
+    "source_trial_id": 37,
+    "prediction_trial_id": 38,
+    "change": 0.24369975924491882,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"2414\", 38]",
+    "original_probabilities": [
+      0.31767353415489197,
+      0.6823264956474304
+    ],
+    "masked_probabilities": [
+      0.561373233795166,
+      0.4386267364025116
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "2414",
+    "source_trial_id": 53,
+    "prediction_trial_id": 54,
+    "change": 0.002279996871948242,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"2414\", 54]",
+    "original_probabilities": [
+      0.2928597033023834,
+      0.7071402668952942
+    ],
+    "masked_probabilities": [
+      0.29513970017433167,
+      0.7048603296279907
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "2732",
+    "source_trial_id": 8,
+    "prediction_trial_id": 9,
+    "change": 0.010124236345291138,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"2732\", 9]",
+    "original_probabilities": [
+      0.6702237725257874,
+      0.32977619767189026
+    ],
+    "masked_probabilities": [
+      0.6600995659828186,
+      0.3399004340171814
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "2732",
+    "source_trial_id": 11,
+    "prediction_trial_id": 12,
+    "change": 0.19008475542068481,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"2732\", 12]",
+    "original_probabilities": [
+      0.25889238715171814,
+      0.7411076426506042
+    ],
+    "masked_probabilities": [
+      0.4489770829677582,
+      0.5510228872299194
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "2732",
+    "source_trial_id": 41,
+    "prediction_trial_id": 42,
+    "change": 0.009519964456558228,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"2732\", 42]",
+    "original_probabilities": [
+      0.5894882678985596,
+      0.41051170229911804
+    ],
+    "masked_probabilities": [
+      0.5799683332443237,
+      0.42003166675567627
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "2732",
+    "source_trial_id": 59,
+    "prediction_trial_id": 60,
+    "change": 0.07706797122955322,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"2732\", 60]",
+    "original_probabilities": [
+      0.3368939459323883,
+      0.6631060242652893
+    ],
+    "masked_probabilities": [
+      0.41396191716194153,
+      0.5860381126403809
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "3284",
+    "source_trial_id": 1,
+    "prediction_trial_id": 2,
+    "change": 0.0013928115367889404,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"3284\", 2]",
+    "original_probabilities": [
+      0.5003771185874939,
+      0.4996229112148285
+    ],
+    "masked_probabilities": [
+      0.5017699003219604,
+      0.49823009967803955
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "3284",
+    "source_trial_id": 42,
+    "prediction_trial_id": 43,
+    "change": 0.15541377663612366,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"3284\", 43]",
+    "original_probabilities": [
+      0.7018918991088867,
+      0.2981080710887909
+    ],
+    "masked_probabilities": [
+      0.5464781522750854,
+      0.45352184772491455
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "3284",
+    "source_trial_id": 58,
+    "prediction_trial_id": 59,
+    "change": 0.14372745156288147,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"3284\", 59]",
+    "original_probabilities": [
+      0.5401286482810974,
+      0.45987144112586975
+    ],
+    "masked_probabilities": [
+      0.6838559508323669,
+      0.3161439895629883
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "3284",
+    "source_trial_id": 74,
+    "prediction_trial_id": 75,
+    "change": 0.057378798723220825,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"3284\", 75]",
+    "original_probabilities": [
+      0.5719729065895081,
+      0.4280271530151367
+    ],
+    "masked_probabilities": [
+      0.6293516755104065,
+      0.3706483542919159
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "4722",
+    "source_trial_id": 23,
+    "prediction_trial_id": 24,
+    "change": 0.008339375257492065,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"4722\", 24]",
+    "original_probabilities": [
+      0.645790159702301,
+      0.35420987010002136
+    ],
+    "masked_probabilities": [
+      0.6541295051574707,
+      0.3458704948425293
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "4722",
+    "source_trial_id": 36,
+    "prediction_trial_id": 37,
+    "change": 0.1343868374824524,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"4722\", 37]",
+    "original_probabilities": [
+      0.7182998061180115,
+      0.2817001938819885
+    ],
+    "masked_probabilities": [
+      0.5839130282402039,
+      0.4160870313644409
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "4722",
+    "source_trial_id": 50,
+    "prediction_trial_id": 51,
+    "change": 0.23713740706443787,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"4722\", 51]",
+    "original_probabilities": [
+      0.4185391664505005,
+      0.5814608931541443
+    ],
+    "masked_probabilities": [
+      0.655676543712616,
+      0.3443234860897064
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "4722",
+    "source_trial_id": 61,
+    "prediction_trial_id": 62,
+    "change": 0.21630170941352844,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"4722\", 62]",
+    "original_probabilities": [
+      0.3780141770839691,
+      0.6219857931137085
+    ],
+    "masked_probabilities": [
+      0.5943158864974976,
+      0.40568411350250244
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "5157",
+    "source_trial_id": 0,
+    "prediction_trial_id": 1,
+    "change": 0.17368334531784058,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"5157\", 1]",
+    "original_probabilities": [
+      0.3649384081363678,
+      0.6350616216659546
+    ],
+    "masked_probabilities": [
+      0.538621723651886,
+      0.461378276348114
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "5157",
+    "source_trial_id": 15,
+    "prediction_trial_id": 16,
+    "change": 0.27366921305656433,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"5157\", 16]",
+    "original_probabilities": [
+      0.49860504269599915,
+      0.5013949275016785
+    ],
+    "masked_probabilities": [
+      0.7722742557525635,
+      0.2277257740497589
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "5157",
+    "source_trial_id": 72,
+    "prediction_trial_id": 73,
+    "change": 0.013355255126953125,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"5157\", 73]",
+    "original_probabilities": [
+      0.3972853124141693,
+      0.6027147173881531
+    ],
+    "masked_probabilities": [
+      0.4106404781341553,
+      0.5893594622612
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "5288",
+    "source_trial_id": 26,
+    "prediction_trial_id": 27,
+    "change": 0.20994976162910461,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"5288\", 27]",
+    "original_probabilities": [
+      0.2739205062389374,
+      0.7260794639587402
+    ],
+    "masked_probabilities": [
+      0.483870267868042,
+      0.5161297917366028
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "5469",
+    "source_trial_id": 35,
+    "prediction_trial_id": 36,
+    "change": 0.010435104370117188,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"5469\", 36]",
+    "original_probabilities": [
+      0.6490459442138672,
+      0.3509540557861328
+    ],
+    "masked_probabilities": [
+      0.63861083984375,
+      0.3613891303539276
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "5469",
+    "source_trial_id": 53,
+    "prediction_trial_id": 54,
+    "change": 0.2030675709247589,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"5469\", 54]",
+    "original_probabilities": [
+      0.3732930123806,
+      0.6267069578170776
+    ],
+    "masked_probabilities": [
+      0.5763605833053589,
+      0.4236393868923187
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "5469",
+    "source_trial_id": 56,
+    "prediction_trial_id": 57,
+    "change": 0.03589272499084473,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"5469\", 57]",
+    "original_probabilities": [
+      0.6149325370788574,
+      0.38506749272346497
+    ],
+    "masked_probabilities": [
+      0.6508251428604126,
+      0.34917476773262024
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "6331",
+    "source_trial_id": 6,
+    "prediction_trial_id": 7,
+    "change": 0.24024969339370728,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"6331\", 7]",
+    "original_probabilities": [
+      0.16956454515457153,
+      0.8304354548454285
+    ],
+    "masked_probabilities": [
+      0.40981417894363403,
+      0.5901857614517212
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "6331",
+    "source_trial_id": 53,
+    "prediction_trial_id": 54,
+    "change": 0.010386884212493896,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"6331\", 54]",
+    "original_probabilities": [
+      0.48599717020988464,
+      0.5140028595924377
+    ],
+    "masked_probabilities": [
+      0.47561031579971313,
+      0.5243897438049316
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "670",
+    "source_trial_id": 11,
+    "prediction_trial_id": 12,
+    "change": 0.006376057863235474,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"670\", 12]",
+    "original_probabilities": [
+      0.5176190137863159,
+      0.4823809862136841
+    ],
+    "masked_probabilities": [
+      0.523995041847229,
+      0.4760049283504486
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "670",
+    "source_trial_id": 27,
+    "prediction_trial_id": 28,
+    "change": 0.15707382559776306,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"670\", 28]",
+    "original_probabilities": [
+      0.34652718901634216,
+      0.6534727811813354
+    ],
+    "masked_probabilities": [
+      0.5036010146141052,
+      0.4963989853858948
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "670",
+    "source_trial_id": 39,
+    "prediction_trial_id": 40,
+    "change": 0.09859731793403625,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"670\", 40]",
+    "original_probabilities": [
+      0.5118739008903503,
+      0.48812606930732727
+    ],
+    "masked_probabilities": [
+      0.4132765829563141,
+      0.5867233872413635
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "670",
+    "source_trial_id": 45,
+    "prediction_trial_id": 46,
+    "change": 0.056919753551483154,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"670\", 46]",
+    "original_probabilities": [
+      0.5716586112976074,
+      0.42834141850471497
+    ],
+    "masked_probabilities": [
+      0.5147388577461243,
+      0.48526108264923096
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "710",
+    "source_trial_id": 36,
+    "prediction_trial_id": 37,
+    "change": 0.2347101867198944,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"710\", 37]",
+    "original_probabilities": [
+      0.3739894926548004,
+      0.6260104775428772
+    ],
+    "masked_probabilities": [
+      0.6086996793746948,
+      0.39130041003227234
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "710",
+    "source_trial_id": 69,
+    "prediction_trial_id": 70,
+    "change": 0.025691509246826172,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"710\", 70]",
+    "original_probabilities": [
+      0.807204008102417,
+      0.19279591739177704
+    ],
+    "masked_probabilities": [
+      0.7815125584602356,
+      0.2184874266386032
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "778",
+    "source_trial_id": 63,
+    "prediction_trial_id": 64,
+    "change": 0.050487518310546875,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"778\", 64]",
+    "original_probabilities": [
+      0.7120997309684753,
+      0.28790029883384705
+    ],
+    "masked_probabilities": [
+      0.6616122126579285,
+      0.33838775753974915
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "778",
+    "source_trial_id": 71,
+    "prediction_trial_id": 72,
+    "change": 0.08455392718315125,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"778\", 72]",
+    "original_probabilities": [
+      0.655087411403656,
+      0.3449126183986664
+    ],
+    "masked_probabilities": [
+      0.7396413087844849,
+      0.26035869121551514
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "778",
+    "source_trial_id": 86,
+    "prediction_trial_id": 87,
+    "change": 0.0395888090133667,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"778\", 87]",
+    "original_probabilities": [
+      0.5440129637718201,
+      0.45598697662353516
+    ],
+    "masked_probabilities": [
+      0.5044242143630981,
+      0.49557578563690186
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "778",
+    "source_trial_id": 89,
+    "prediction_trial_id": 90,
+    "change": 0.060723841190338135,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"778\", 90]",
+    "original_probabilities": [
+      0.6743791699409485,
+      0.3256208300590515
+    ],
+    "masked_probabilities": [
+      0.7351030111312866,
+      0.26489701867103577
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "9308",
+    "source_trial_id": 9,
+    "prediction_trial_id": 10,
+    "change": 0.09655708074569702,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"9308\", 10]",
+    "original_probabilities": [
+      0.5890117883682251,
+      0.4109881818294525
+    ],
+    "masked_probabilities": [
+      0.6855688691139221,
+      0.3144311010837555
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "9308",
+    "source_trial_id": 42,
+    "prediction_trial_id": 43,
+    "change": 0.1859150230884552,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"9308\", 43]",
+    "original_probabilities": [
+      0.3648082911968231,
+      0.6351917386054993
+    ],
+    "masked_probabilities": [
+      0.5507232546806335,
+      0.44927671551704407
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "9308",
+    "source_trial_id": 45,
+    "prediction_trial_id": 46,
+    "change": 0.30807140469551086,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"9308\", 46]",
+    "original_probabilities": [
+      0.3419540822505951,
+      0.6580458879470825
+    ],
+    "masked_probabilities": [
+      0.650025486946106,
+      0.34997454285621643
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "9374",
+    "source_trial_id": 22,
+    "prediction_trial_id": 23,
+    "change": 0.03160911798477173,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"9374\", 23]",
+    "original_probabilities": [
+      0.44229355454444885,
+      0.5577064156532288
+    ],
+    "masked_probabilities": [
+      0.4106844365596771,
+      0.5893154740333557
+    ]
+  },
+  {
+    "experiment": "peterson2021using/exp1.csv",
+    "participant": "9374",
+    "source_trial_id": 70,
+    "prediction_trial_id": 71,
+    "change": 0.11323601007461548,
+    "sample_id": "[\"peterson2021using/exp1.csv\", \"9374\", 71]",
+    "original_probabilities": [
+      0.7159376740455627,
+      0.28406232595443726
+    ],
+    "masked_probabilities": [
+      0.8291736245155334,
+      0.17082631587982178
+    ]
+  }
+]

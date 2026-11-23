@@ -121,9 +121,21 @@ def metric_summary(records, bootstrap=0, seed=42):
         if valid:
             result["bias"][name]["classification"] = binary_extended_metrics(
                 np.array([r["bias"][i] for r in valid]), np.array([r["bias_probabilities"][i] for r in valid]))
+            from sklearn.metrics import precision_score,recall_score,f1_score
+            yt=np.array([r['bias'][i] for r in valid],dtype=int)
+            yp=np.array([r['bias_probabilities'][i]>=.5 for r in valid],dtype=int)
+            if len(valid)>=5:
+                result['bias'][name]['classification'].update(
+                    precision=float(precision_score(yt,yp,zero_division=0)),
+                    recall=float(recall_score(yt,yp,zero_division=0)),
+                    f1=float(f1_score(yt,yp,zero_division=0)),
+                    macro_f1=float(f1_score(yt,yp,labels=[0,1],average='macro',zero_division=0)))
         if levels:
             result["bias"][name]["intensity"] = ordinal_extended_metrics(
                 np.array([r["intensity"][i] for r in levels]), np.array([r["intensity_prediction"][i] for r in levels]))
+            from src.feedback.analysis import correlations
+            result['bias'][name]['intensity']['correlation']=correlations(
+                [r['intensity'][i] for r in levels],[r['intensity_prediction'][i] for r in levels])
     return result
 
 
