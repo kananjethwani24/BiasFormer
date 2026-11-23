@@ -1,0 +1,25 @@
+eval_set,kind,model,n,participants,accuracy,nll,brier
+peterson_val,within-experiment (held-out participants),uniform 0.5,109575,1373,0.5029705681040383,0.6931471805599454,0.5
+peterson_val,within-experiment (held-out participants),"repeat-last-OPTION (by description; p=0.775, Peterson train) [PRIMARY]",109575,1373,0.7199269906456764,0.5655861206072043,0.379374237511437
+peterson_val,within-experiment (held-out participants),"repeat-last-KEY (same key; p=0.726, Peterson train) [secondary]",109575,1373,0.722299794661191,0.5892849547439454,0.39983368660609103
+peterson_val,within-experiment (held-out participants),Model A (ModernBERT baseline),109575,1373,0.7235500798539813,0.534222893242671,0.3549938861419076
+peterson_val,within-experiment (held-out participants),Model B (ModernBERT cognitive tokens),109575,1373,0.7218161076887977,0.5324933590529727,0.35572590857277003
+peterson_test,within-experiment (held-out participants),uniform 0.5,110935,1374,0.49506467751385946,0.6931471805599454,0.5
+peterson_test,within-experiment (held-out participants),"repeat-last-OPTION (by description; p=0.775, Peterson train) [PRIMARY]",110935,1374,0.7209537116329382,0.5620074668254642,0.37619192143111696
+peterson_test,within-experiment (held-out participants),"repeat-last-KEY (same key; p=0.726, Peterson train) [secondary]",110935,1374,0.7240996980213639,0.5873111487256708,0.3980014368429604
+peterson_test,within-experiment (held-out participants),Model A (ModernBERT baseline),110935,1374,0.7254969126064813,0.5314587027075323,0.3527224716861732
+peterson_test,within-experiment (held-out participants),Model B (ModernBERT cognitive tokens),110935,1374,0.7241357551719475,0.5302284022614341,0.3537658995718168
+ruggeri_test,ZERO-SHOT transfer (exploratory),uniform 0.5,14222,1195,0.4986640416256504,0.6931471805599453,0.5
+ruggeri_test,ZERO-SHOT transfer (exploratory),"repeat-last-OPTION (by description; p=0.775, Peterson train) [PRIMARY]",14222,1195,0.5757980593446773,0.6517173763036889,0.46033400855776613
+ruggeri_test,ZERO-SHOT transfer (exploratory),"repeat-last-KEY (same key; p=0.726, Peterson train) [secondary]",14222,1195,0.6320489382646604,0.6692322557904999,0.47429876317020686
+ruggeri_test,ZERO-SHOT transfer (exploratory),"repeat-last-OPTION (p=0.774, OWN train; reference only)",14222,1195,0.5757980593446773,0.651679378164967,0.4603074612068113
+ruggeri_test,ZERO-SHOT transfer (exploratory),"repeat-last-KEY (p=0.655, OWN train; reference only)",14222,1195,0.6320489382646604,0.6549390903853627,0.46230932104839784
+ruggeri_test,ZERO-SHOT transfer (exploratory),Model A (ModernBERT baseline),14222,1195,0.5698917170580791,0.6662902576418707,0.47395156905144686
+ruggeri_test,ZERO-SHOT transfer (exploratory),Model B (ModernBERT cognitive tokens),14222,1195,0.5555477429334833,0.6897809892186934,0.4966468108246017
+wulff_desc_test,ZERO-SHOT transfer (exploratory),uniform 0.5,2376,173,0.5210437710437711,0.6931471805599453,0.5
+wulff_desc_test,ZERO-SHOT transfer (exploratory),"repeat-last-OPTION (by description; p=0.775, Peterson train) [PRIMARY]",2376,173,0.5256734006734006,0.6923253849407508,0.4989865250859246
+wulff_desc_test,ZERO-SHOT transfer (exploratory),"repeat-last-KEY (same key; p=0.726, Peterson train) [secondary]",2376,173,0.553030303030303,0.7481308374081154,0.5474738592484364
+wulff_desc_test,ZERO-SHOT transfer (exploratory),"repeat-last-OPTION (p=0.676, OWN train; reference only)",2376,173,0.5256734006734006,0.6913653402477444,0.4982514762920168
+wulff_desc_test,ZERO-SHOT transfer (exploratory),"repeat-last-KEY (p=0.543, OWN train; reference only)",2376,173,0.553030303030303,0.6876137737683823,0.49447608297530093
+wulff_desc_test,ZERO-SHOT transfer (exploratory),Model A (ModernBERT baseline),2376,173,0.5248316498316499,0.6848788493256652,0.4920519392018791
+wulff_desc_test,ZERO-SHOT transfer (exploratory),Model B (ModernBERT cognitive tokens),2376,173,0.5576599326599326,0.6973480955148774,0.498875332087442

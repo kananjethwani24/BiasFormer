@@ -1,9 +1,21 @@
 # BiasFormer
 
-BiasFormer is a data-preparation and cognitive-bias labeling pipeline for the
-Psych-101 dataset, designed to turn raw experiment transcripts into structured
-trial-level data, participant histories, and train/validation/test splits
-suitable for behavioral modeling and sequence learning.
+BiasFormer integrates Psych-101 data preparation, a role-aware ModernBERT
+choice model, reward/feedback learning, and masked cognitive-bias and intensity
+heads. Person 5's shared-model workflow is documented in
+[the integration guide](docs/person5_integration.md).
+
+```powershell
+python -m pip install -r requirements-integration.txt
+python -m biasformer.integrate smoke --out output/person5/smoke
+python -m pytest -q
+```
+
+The offline smoke run uses synthetic examples and a tiny randomly initialized
+ModernBERT. It verifies the software path; it is not a trained research model.
+The complete workflow provides `prepare`, `train`, `evaluate`, `predict`,
+`feedback`, `baselines`, and paired `compare` commands. Existing results below
+describe their original standalone components, not new joint-model results.
 
 This project focuses on a curated subset of seven experiments from the
 Psych-101 corpus, with the data pipeline implemented in `run_pipeline.py` and
@@ -182,14 +194,15 @@ QWK 0.436 (n=320). Its MLP encoder is a placeholder. Other output slots are
 untrained. See `reports/person4/four_bias_real_data_evaluation.json` and
 `reports/person4/artifacts/bias_head_four_bias_seed42.pt`.
 
-Current full-suite results are in `reports/person4/four_bias_test_results.txt`.
+Person 4's recorded test results are in `reports/person4/four_bias_test_results.txt`.
 Historical test records are scope-filtered and explicitly marked; their full
 original versions remain in Git history. Raw data and other team contributions
-are unchanged. This code does not perform Person 5's joint integration.
+are unchanged. Person 5's shared integration is in `biasformer/joint_model.py`
+and `biasformer/integrate.py`; the historical metrics above are not joint results.
 
 ## Integration with Person 2 (ModernBERT encoder)
 
-**Defined interface** (not yet connected):
+**Standalone head interface** (connected by Person 5's shared model):
 
 ```python
 from biasformer.bias_heads import BiasHead
@@ -210,8 +223,9 @@ add their own linear projections; no code changes are required to co-train.
 
 **Implemented:** `biasformer/training.py` (seeded training/validation loop,
 early stopping, checkpoints) for any encoder returning `(batch, hidden_dim)`.
-**Not implemented (Person 5):** joint training with ModernBERT and the
-feedback head.
+**Integrated:** joint training with ModernBERT, reward, bias and intensity
+heads through `python -m biasformer.integrate train`. Feedback objectives remain
+disabled by default and require an explicit intervention rationale.
 
 ---
 

@@ -1,0 +1,4 @@
+-r requirements.txt
+-r person3/requirements.txt
+transformers>=4.48,<5
+datasets>=2

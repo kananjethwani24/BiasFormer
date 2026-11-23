@@ -1,0 +1,10 @@
+{
+  "model_name": "answerdotai/ModernBERT-base",
+  "cognitive": true,
+  "max_length": 1024,
+  "max_history": 5,
+  "reward_weight": 1.0,
+  "bias_weight": 1.0,
+  "intensity_weight": 0.5,
+  "feedback_weight": 0.0
+}

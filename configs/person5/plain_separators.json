@@ -1,0 +1,7 @@
+{
+  "cognitive": false,
+  "reward_weight": 1.0,
+  "bias_weight": 1.0,
+  "intensity_weight": 0.5,
+  "feedback_weight": 0.0
+}
