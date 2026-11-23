@@ -5,6 +5,14 @@ choice model, reward/feedback learning, and masked cognitive-bias and intensity
 heads. Person 5's shared-model workflow is documented in
 [the integration guide](docs/person5_integration.md).
 
+M0–M5 CPU integration contracts are verified; this is not a completed trained
+Model A/B research comparison. ModernBERT checkpoints, the full frozen data cohort
+and local verification outputs are **not included in Git**. See the
+[M0–M5 reproduction and local-asset guide](docs/M0_M5_REPRODUCIBILITY.md)
+and [milestone reports](reports/integration/M5_FEEDBACK_REPORT.md).
+Missing original A/B fine-tuned checkpoints and split archives remain explicit
+blockers; untrained Model A fixtures are software checks only.
+
 ## Demonstrate the completed project
 
 Double-click **Launch_BiasFormer.bat** to open the trained local demonstration.

@@ -102,7 +102,9 @@ def run_train(args):
     tokenizer, model, _ = load_model(Path(args.out) / "best", args.device)
     # Test is first used only after validation has selected the best checkpoint.
     for split in ("val", "test"):
-        report, records = evaluate(model, tokenizer, parts[split], args.batch_size, args.bootstrap)
+        report, records = evaluate(model, tokenizer, parts[split], args.batch_size, args.bootstrap,
+            provenance=dict(checkpoint_sha256=sha256(Path(args.out) / "best/joint.pt"),
+                            source_data_sha256=manifest["sha256"], split=split))
         report.update(split=split, data_manifest=manifest)
         save_json(Path(args.out) / f"{split}_metrics.json", report)
         write_jsonl(Path(args.out) / f"{split}_predictions.jsonl", records)
@@ -113,7 +115,9 @@ def run_evaluate(args):
     tokenizer, model, metadata = load_model(args.checkpoint, args.device)
     if metadata["provenance"].get("sha256") != manifest["sha256"]:
         raise ValueError("Evaluation dataset differs from the checkpoint's recorded dataset")
-    report, records = evaluate(model, tokenizer, parts[args.split], args.batch_size, args.bootstrap)
+    report, records = evaluate(model, tokenizer, parts[args.split], args.batch_size, args.bootstrap,
+        provenance=dict(checkpoint_sha256=sha256(Path(args.checkpoint) / "joint.pt"),
+                        source_data_sha256=manifest["sha256"], split=args.split))
     destination = Path(args.out)
     if destination.exists(): raise ValueError("Evaluation output already exists")
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -134,11 +138,15 @@ def run_predict(args):
     destination = Path(args.out)
     if destination.exists(): raise ValueError("Prediction output already exists")
     destination.parent.mkdir(parents=True, exist_ok=True)
-    predictions = predict_rows(model, tokenizer, rows, args.batch_size)
+    predictions = predict_rows(model, tokenizer, rows, args.batch_size,
+        provenance=dict(checkpoint_sha256=sha256(Path(args.checkpoint) / "joint.pt"),
+                        source_inputs_sha256=sha256(args.inputs)))
     for row in predictions:
         row["trained_tasks"] = model.trained_tasks
         if "choice" not in model.trained_tasks: row["choice_probabilities"] = None
-        if "reward" not in model.trained_tasks: row["reward_prediction"] = None
+        if "reward" not in model.trained_tasks:
+            row["reward_prediction"] = None
+            row["prediction_error"] = None
         for i, bias in enumerate(BIAS_NAMES):
             if f"bias:{bias}" not in model.trained_tasks: row["bias_probabilities"][i] = None
             if f"intensity:{bias}" not in model.trained_tasks: row["intensity_prediction"][i] = None
@@ -146,12 +154,17 @@ def run_predict(args):
 
 
 def run_baselines(args):
-    from biasformer.joint_evaluation import classical_baselines
+    from biasformer.joint_evaluation import classical_baselines, chronological_baselines
     parts, manifest = load_parts(args.data)
     destination = Path(args.out)
     if destination.exists() and any(destination.iterdir()): raise ValueError("Baseline output must be new or empty")
     destination.mkdir(parents=True, exist_ok=True)
-    report, predictions = classical_baselines(parts)
+    if getattr(args,'mode','chronological') == 'chronological':
+        from src.data import load_split_manifest
+        report,predictions=chronological_baselines(parts,read_jsonl(Path(args.data)/'participant_histories.jsonl'),
+            load_split_manifest(Path(args.data)/'split_manifest.json'),provenance=dict(source_data_sha256=manifest['sha256'],
+                split_manifest_sha256=sha256(Path(args.data)/'split_manifest.json')))
+    else: report, predictions = classical_baselines(parts)
     save_json(destination / "baselines.json", dict(data_manifest=manifest, per_experiment=report))
     combined = {}
     for key, records in predictions.items():
@@ -173,31 +186,36 @@ def run_compare(args):
 
 def run_feedback(args):
     from biasformer.joint_adapter import SharedPredictor
-    from biasformer.person3_bridge import get_adapter
-    from src.data import iter_histories, load_split_manifest
-    from src.feedback.pairs import make_pair
-    from src.feedback.inference import evaluate_pairs
-    predictor = SharedPredictor.load(args.checkpoint, args.device)
-    _, data_manifest = load_parts(args.data)
-    if predictor.metadata["provenance"].get("sha256") != data_manifest["sha256"]:
+    from biasformer.feedback_evaluation import build_cohort, export_cohort, evaluate_cohort
+    from src.data import load_split_manifest
+    predictor = SharedPredictor.load(args.checkpoint, args.device,allow_untrained=getattr(args,'software_only',False))
+    parts, data_manifest = load_parts(args.data)
+    if predictor.metadata.get("provenance",{}).get("sha256") != data_manifest["sha256"]:
         raise ValueError("Feedback data differs from checkpoint's recorded dataset")
     config = predictor.model.joint_config
     manifest = load_split_manifest(Path(args.data) / "split_manifest.json")
-    adapter = get_adapter(args.experiment)
-    def pairs():
-        for history in iter_histories(Path(args.data) / "participant_histories.jsonl", args.experiment):
-            if manifest[history.key] != args.split: continue
-            for i in range(1, len(history.trials)):
-                if adapter.extract(history.trials[i-1].outcome) is not None:
-                    yield make_pair(history, i, adapter, max_history=config.max_history)
     destination = Path(args.out)
-    if destination.exists() or destination.with_suffix(".records.jsonl").exists():
+    cohort_path=destination.with_suffix('.cohort.json')
+    if (destination.exists() or destination.with_suffix(".records.jsonl").exists() or cohort_path.exists()
+            or cohort_path.with_suffix('.person3_pairs.jsonl').exists()):
         raise ValueError("Feedback output already exists")
     destination.parent.mkdir(parents=True, exist_ok=True)
-    with destination.with_suffix(".records.jsonl").open("w", encoding="utf-8") as sink:
-        result = evaluate_pairs(pairs(), predictor, adapter, predictor.encoder_id,
-            batch_size=args.batch_size, retain_records=False,
-            record_sink=lambda row: sink.write(json.dumps(row, allow_nan=False)+"\n"))
+    histories=read_jsonl(Path(args.data)/'participant_histories.jsonl')
+    if getattr(args,'cohort',None): cohort=json.loads(Path(args.cohort).read_text(encoding='utf-8'))
+    else:
+        cohort=build_cohort(parts,histories,manifest,args.split,args.experiment,config.max_history,
+            source_provenance=dict(source_data_sha256=data_manifest['sha256'],
+                split_manifest_sha256=sha256(Path(args.data)/'split_manifest.json')),
+            mode=getattr(args,'cohort_mode','selected_targets'))
+    if cohort['split']!=args.split or cohort['experiment']!=args.experiment:
+        raise ValueError('Requested split/experiment differs from declared cohort')
+    source_hashes=cohort['source_provenance'].get('source_data_sha256',cohort['source_provenance'].get('sha256'))
+    if source_hashes is not None and source_hashes!=data_manifest['sha256']:
+        raise ValueError('Declared cohort source data fingerprint differs')
+    result=evaluate_cohort(cohort,histories,manifest,predictor,batch_size=args.batch_size)
+    export_cohort(cohort,cohort_path)
+    write_jsonl(destination.with_suffix('.records.jsonl'),result.pop('records'))
+    result['records_file']=destination.with_suffix('.records.jsonl').name
     result.update(split=args.split, max_history=config.max_history)
     save_json(destination, result)
     print(json.dumps(result, indent=2))
@@ -236,6 +254,7 @@ def main():
     p = commands.add_parser("baselines", help="Fit train-only references with task-aware Q/RW resets")
     for name in ("data", "out"): p.add_argument("--"+name, required=True)
     p.set_defaults(run=run_baselines)
+    p.add_argument('--mode',choices=['chronological','legacy_sampled'],default='chronological')
     p = commands.add_parser("compare", help="Paired choice differences with participant-bootstrap intervals")
     for name in ("baseline", "candidate", "out"): p.add_argument("--"+name, required=True)
     p.add_argument("--bootstrap", type=int, default=1000)
@@ -244,6 +263,9 @@ def main():
     for name in ("data", "checkpoint", "out"): p.add_argument("--"+name, required=True)
     p.add_argument("--experiment", default=p2.EXPS["peterson"])
     p.add_argument("--split", choices=["val", "test"], default="test")
+    p.add_argument('--cohort',help='Explicit fingerprinted feedback cohort JSON')
+    p.add_argument('--cohort-mode',choices=['selected_targets','legacy_all_history'],default='selected_targets')
+    p.add_argument('--software-only',action='store_true',help='Explicit untrained fixture inference; never research performance')
     p.set_defaults(run=run_feedback)
     for p in (commands.choices["train"], commands.choices["evaluate"], commands.choices["feedback"], commands.choices["predict"]):
         p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")

@@ -20,7 +20,7 @@ def context_example(context):
         raise ValueError("Context must have explicit current problem; use prepared canonical histories")
     current = p2.strip_press(context.state)
     displayed = tuple(sorted(p2.parse_options(key, current)))
-    if set(displayed) != set(context.options) or len(displayed) != 2:
+    if displayed != tuple(context.options) or len(displayed) != 2:
         raise ValueError("Context action space differs from displayed task")
     hist, carried = [], first
     indexes = [t.index for t in context.history]
@@ -42,14 +42,15 @@ def context_example(context):
 
 
 class SharedPredictor:
-    def __init__(self, tokenizer, model, encoder_id="unsaved"):
+    def __init__(self, tokenizer, model, encoder_id="unsaved", allow_untrained=False):
         self.tokenizer, self.model, self.encoder_id = tokenizer, model.eval(), encoder_id
+        self.allow_untrained = allow_untrained
 
     @classmethod
-    def load(cls, checkpoint, device="cpu"):
+    def load(cls, checkpoint, device="cpu", allow_untrained=False):
         from pathlib import Path
         tokenizer, model, metadata = load_model(checkpoint, device)
-        predictor = cls(tokenizer, model, sha256(Path(checkpoint) / "joint.pt"))
+        predictor = cls(tokenizer, model, sha256(Path(checkpoint) / "joint.pt"), allow_untrained)
         predictor.metadata = metadata
         return predictor
 
@@ -65,9 +66,10 @@ class SharedPredictor:
         return self.model(batch["input_ids"].to(device), batch["attention_mask"].to(device))
 
     def predict(self, contexts, pair_ids, action_labels):
-        if "choice" not in self.model.trained_tasks:
+        if "choice" not in self.model.trained_tasks and not self.allow_untrained:
             raise ValueError("Checkpoint has no trained choice head")
-        if len(contexts) != len(pair_ids) or any(tuple(c.options) != tuple(action_labels) for c in contexts):
+        if (len(contexts) != len(pair_ids) or len(set(pair_ids)) != len(pair_ids)
+                or any(tuple(c.options) != tuple(action_labels) for c in contexts)):
             raise ValueError("Prediction IDs or ordered action labels do not match")
         return ChoiceBatch(pair_ids, tuple(action_labels), self._forward(contexts)["choice_logits"].cpu(), logits=True)
 
@@ -82,3 +84,10 @@ def load_predictor():
 
 
 load_encoder = load_predictor
+
+
+def load_software_predictor():
+    """Explicit untrained fixture factory for Person 3's --synthetic CLI only."""
+    if os.environ.get("BIASFORMER_SOFTWARE_ONLY") != "1":
+        raise ValueError("Untrained fixture inference requires BIASFORMER_SOFTWARE_ONLY=1")
+    return SharedPredictor.load(os.environ["BIASFORMER_CHECKPOINT"], "cpu", allow_untrained=True)

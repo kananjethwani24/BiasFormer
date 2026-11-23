@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "status": "M0 structural contract frozen; reference training choice PENDING FINAL APPROVAL",
+  "baseline_commit": "0851872108bd6ecd194c7a709f9079f5bbe0566f",
+  "branch": "person5-integration",
+  "scope": "M0 and M1 only; no training runner or full training authorized",
+  "reference_proposal": {
+    "approval_status": "pending_final_approval",
+    "source": "v2-BiasFormer_Synopsis.docx",
+    "primary_experiment": "peterson2021using/exp1.csv",
+    "max_history": 5,
+    "max_length": 1024,
+    "optimizer": "AdamW",
+    "learning_rate": 3e-05,
+    "effective_batch_size": 32,
+    "early_stopping_metric": "choice_validation_NLL",
+    "early_stopping_direction": "minimize",
+    "microbatch_size": null,
+    "gradient_accumulation_steps": null,
+    "epochs": null,
+    "patience": null,
+    "weight_decay": null,
+    "schedule": null,
+    "freeze_encoder": false,
+    "unresolved": [
+      "Approve synopsis reference versus historical notebook protocol",
+      "Pin backbone revision and tokenizer/weight hashes for new runs",
+      "Choose microbatch/accumulation, epochs, patience, weight decay and schedule",
+      "Lock task sampling and train-only reward normalization before training",
+      "Obtain original populations or explicitly approve new reproduction cohort"
+    ]
+  },
+  "historical_notebook": {
+    "status": "recorded source configuration; stored results not authenticated by checkpoints",
+    "path": "ModernBERT_Research_Final_Working_ModelB.ipynb",
+    "sha256": "e8ac60af9dc92ff5a23d675b9c7c27072fe2293c407c243945c36f0e3dba16d7",
+    "optimizer": "Adafactor",
+    "learning_rate": 3e-05,
+    "train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "effective_batch_size": 8,
+    "max_history": 5,
+    "max_length": 1024,
+    "epochs": 3,
+    "patience": 1,
+    "weight_decay_cfg": 0.01,
+    "weight_decay_note": "0.01 for parameter names excluding bias/norm; 0.0 for bias/norm groups, explicitly passed to Adafactor in cell 43.",
+    "warmup_fraction": 0.1,
+    "selection": "validation NLL",
+    "adafactor_arguments": {
+      "scale_parameter": false,
+      "relative_step": false,
+      "warmup_init": false
+    }
+  },
+  "variants": {
+    "A": {
+      "cognitive": false,
+      "pooling": "final_sep",
+      "role_tokens": [],
+      "checkpoint_status": "no trained choice checkpoint available; explicitly untrained fixtures only"
+    },
+    "B": {
+      "cognitive": true,
+      "pooling": "current_decision",
+      "role_tokens": [
+        "[INSTRUCTION]",
+        "[STATE]",
+        "[OPTIONS]",
+        "[PREVIOUS_ACTION]",
+        "[PREVIOUS_OUTCOME]",
+        "[CURRENT_DECISION]"
+      ],
+      "original_finetuned_checkpoint_status": "unavailable",
+      "local_demo_checkpoint": {
+        "path": "output/final/demo/model",
+        "sha256": "2e91d8808702828f1669c4e051e9c260d9cd0642f71cd6ba7f310ca403ba48ce",
+        "max_history": 2,
+        "max_length": 1024,
+        "freeze_encoder": true,
+        "status": "trained demo heads; not the original Person 2 fine-tuned model"
+      }
+    }
+  },
+  "profiles": {
+    "choice": {
+      "reward_weight": 0.0,
+      "bias_weight": 0.0,
+      "intensity_weight": 0.0
+    },
+    "choice_reward": {
+      "reward_weight": 1.0,
+      "bias_weight": 0.0,
+      "intensity_weight": 0.0
+    },
+    "choice_bias": {
+      "reward_weight": 0.0,
+      "bias_weight": 1.0,
+      "intensity_weight": 0.5
+    },
+    "joint": {
+      "reward_weight": 1.0,
+      "bias_weight": 1.0,
+      "intensity_weight": 0.5
+    }
+  },
+  "runs_per_seed": [
+    {
+      "run_id": "A_choice_seed{seed}",
+      "variant": "A",
+      "profile": "choice",
+      "joint_config": {
+        "model_name": "answerdotai/ModernBERT-base",
+        "cognitive": false,
+        "max_history": 5,
+        "max_length": 1024,
+        "feedback_weight": 0.0,
+        "reward_weight": 0.0,
+        "bias_weight": 0.0,
+        "intensity_weight": 0.0,
+        "dropout": 0.1
+      },
+      "checkpoint_template": "output/controlled_reference/seed_{seed}/A/choice/best",
+      "training_authorized": false
+    },
+    {
+      "run_id": "A_choice_reward_seed{seed}",
+      "variant": "A",
+      "profile": "choice_reward",
+      "joint_config": {
+        "model_name": "answerdotai/ModernBERT-base",
+        "cognitive": false,
+        "max_history": 5,
+        "max_length": 1024,
+        "feedback_weight": 0.0,
+        "reward_weight": 1.0,
+        "bias_weight": 0.0,
+        "intensity_weight": 0.0,
+        "dropout": 0.1
+      },
+      "checkpoint_template": "output/controlled_reference/seed_{seed}/A/choice_reward/best",
+      "training_authorized": false
+    },
+    {
+      "run_id": "A_choice_bias_seed{seed}",
+      "variant": "A",
+      "profile": "choice_bias",
+      "joint_config": {
+        "model_name": "answerdotai/ModernBERT-base",
+        "cognitive": false,
+        "max_history": 5,
+        "max_length": 1024,
+        "feedback_weight": 0.0,
+        "reward_weight": 0.0,
+        "bias_weight": 1.0,
+        "intensity_weight": 0.5,
+        "dropout": 0.1
+      },
+      "checkpoint_template": "output/controlled_reference/seed_{seed}/A/choice_bias/best",
+      "training_authorized": false
+    },
+    {
+      "run_id": "A_joint_seed{seed}",
+      "variant": "A",
+      "profile": "joint",
+      "joint_config": {
+        "model_name": "answerdotai/ModernBERT-base",
+        "cognitive": false,
+        "max_history": 5,
+        "max_length": 1024,
+        "feedback_weight": 0.0,
+        "reward_weight": 1.0,
+        "bias_weight": 1.0,
+        "intensity_weight": 0.5,
+        "dropout": 0.1
+      },
+      "checkpoint_template": "output/controlled_reference/seed_{seed}/A/joint/best",
+      "training_authorized": false
+    },
+    {
+      "run_id": "B_choice_seed{seed}",
+      "variant": "B",
+      "profile": "choice",
+      "joint_config": {
+        "model_name": "answerdotai/ModernBERT-base",
+        "cognitive": true,
+        "max_history": 5,
+        "max_length": 1024,
+        "feedback_weight": 0.0,
+        "reward_weight": 0.0,
+        "bias_weight": 0.0,
+        "intensity_weight": 0.0,
+        "dropout": 0.1
+      },
+      "checkpoint_template": "output/controlled_reference/seed_{seed}/B/choice/best",
+      "training_authorized": false
+    },
+    {
+      "run_id": "B_choice_reward_seed{seed}",
+      "variant": "B",
+      "profile": "choice_reward",
+      "joint_config": {
+        "model_name": "answerdotai/ModernBERT-base",
+        "cognitive": true,
+        "max_history": 5,
+        "max_length": 1024,
+        "feedback_weight": 0.0,
+        "reward_weight": 1.0,
+        "bias_weight": 0.0,
+        "intensity_weight": 0.0,
+        "dropout": 0.1
+      },
+      "checkpoint_template": "output/controlled_reference/seed_{seed}/B/choice_reward/best",
+      "training_authorized": false
+    },
+    {
+      "run_id": "B_choice_bias_seed{seed}",
+      "variant": "B",
+      "profile": "choice_bias",
+      "joint_config": {
+        "model_name": "answerdotai/ModernBERT-base",
+        "cognitive": true,
+        "max_history": 5,
+        "max_length": 1024,
+        "feedback_weight": 0.0,
+        "reward_weight": 0.0,
+        "bias_weight": 1.0,
+        "intensity_weight": 0.5,
+        "dropout": 0.1
+      },
+      "checkpoint_template": "output/controlled_reference/seed_{seed}/B/choice_bias/best",
+      "training_authorized": false
+    },
+    {
+      "run_id": "B_joint_seed{seed}",
+      "variant": "B",
+      "profile": "joint",
+      "joint_config": {
+        "model_name": "answerdotai/ModernBERT-base",
+        "cognitive": true,
+        "max_history": 5,
+        "max_length": 1024,
+        "feedback_weight": 0.0,
+        "reward_weight": 1.0,
+        "bias_weight": 1.0,
+        "intensity_weight": 0.5,
+        "dropout": 0.1
+      },
+      "checkpoint_template": "output/controlled_reference/seed_{seed}/B/joint/best",
+      "training_authorized": false
+    }
+  ],
+  "feedback_training": {
+    "weight": 0.0,
+    "status": "disabled; later milestone and separate approval"
+  },
+  "seed_policy": {
+    "proposed_matched_seeds": [
+      42,
+      43,
+      44
+    ],
+    "m1_seed": 42,
+    "head_seed": 137,
+    "policy": "Seed backbone/role initialization separately from common-head initialization. A/B common heads must match before new training. Preserve data order; use isolated identical sampler/shuffle seeds per pair. Existing B checkpoint is not reinitialized or reseeded."
+  },
+  "m1_cohort": {
+    "id": "existing_cpu_demo_cohort_v1_history2",
+    "purpose": "M1 contract validation and exposed development evidence only",
+    "path": "output/final/data",
+    "original_person2_population_identity": "UNVERIFIED: original split archives unavailable",
+    "dataset_manifest_sha256": "d97152f14ca8aab8a52401d7406b48f3139b9f44133fe07b0a2e570e1479f5b7",
+    "max_history": 2,
+    "max_length": 1024,
+    "counts": {
+      "train": 667,
+      "val": 168,
+      "test": 167
+    },
+    "participants": {
+      "train": 379,
+      "val": 96,
+      "test": 95
+    },
+    "sha256": {
+      "train": "204bfa395c9d7f06789f118765e0fb3a3084c55cdbfd37914d6e33f0c1765752",
+      "val": "5a69f93124b76b890ccd8a9cad6dd90156e169b1c25721001a1a1d1a31645d7a",
+      "test": "373cadde423e0d90958266ed155d6aa0260bd8411c6d9d96780ab7dd1518629c"
+    },
+    "aux_sha256": {
+      "participant_histories.jsonl": "cce32e1871280afa6af89320d3066bdc632f23caf49689642fd5697cdb5ef0d6",
+      "split_manifest.json": "4f777a82909f0c78f1939ca2ab2652754cdf96667d24223e1bb015b8b4058846"
+    },
+    "source_sha256": {
+      "psych101": "7a370a94084acd6f73f20d6559214683cfadcab8a1f69e369df285ba75ccef01",
+      "jansen_participants": "52b400f05364d66e27b63c814c714b637fa9f0e8f1f996175ebd98c948fc8c56"
+    },
+    "ordered_sample_ids_sha256": {
+      "train": "c35cd3fc148c24a549b91f55fa5698beac19e0cf65c4f2d3c1d3ec79453b111f",
+      "val": "9a8350857d12797ffd114b2ada9518c29a267b5b6e13fdd9a2c29c09ac52a60e",
+      "test": "0e051caa216a4a1b588f07d37f28a64b5382200bd62889c47b0e48d718aa1343"
+    },
+    "fixture_path": "tests/fixtures/m1_real_inputs.json",
+    "fixture_sha256": "51e01f1706696e07e5ba179d8708b34eb2154ea37dfa8e5ad095bb8ad3e1eef1",
+    "fixture_sample_ids": [
+      "[\"peterson2021using/exp1.csv\", \"11461\", 4]",
+      "[\"peterson2021using/exp1.csv\", \"12343\", 10]",
+      "[\"peterson2021using/exp1.csv\", \"12617\", 7]",
+      "[\"garcia2023experiential/exp1.csv\", \"16\", \"assessment\"]",
+      "[\"jansen2021dunningkruger/exp1.csv\", \"772\", \"assessment\"]"
+    ]
+  },
+  "contracts": {
+    "participant_id": [
+      "experiment",
+      "participant_as_string"
+    ],
+    "trial_id": [
+      "experiment",
+      "participant_as_string",
+      "integer_trial_index"
+    ],
+    "sample_id_encoding": "JSON array using existing json.dumps formatting; assessment replaces trial index with literal assessment",
+    "action_order": "sorted displayed legal action keys; label is index in this exact per-row list; exactly two unique keys; never infer legal actions from observed choices",
+    "trial_view": "Only instruction, current pre-decision state, legal actions and completed history. Choice/reward targets kept outside inputs. Missing targets have mask=false, placeholder value is not supervision.",
+    "assessment_view": "One sample per experiment/participant from separate permitted observations; no trial choice/reward; only confirmation and overconfidence currently supported. Never broadcast assessment labels over choice trials.",
+    "input_cutoff": "History trial IDs strictly less than target, chronological and unique. Current choice/current reward/future states, choices and outcomes are forbidden. Retained history identical across A/B. Assessment is retrospective, not a pre-decision prediction.",
+    "input_fields": [
+      "instruction",
+      "state",
+      "options",
+      "hist",
+      "h_used"
+    ],
+    "length_policy": "M1: audit both tokenizers, retain identical existing history-two rows, no truncation, common failure if either exceeds 1024. Five-history preparation not authorized. Future shared trimming policy requires approval.",
+    "target_masks": {
+      "choice": "choice is not null",
+      "reward": "reward is not null",
+      "classification": "each bias slot not null; unsupported slots null",
+      "intensity": "each ordinal target not null; unsupported slots null"
+    },
+    "bias_order": [
+      "anchoring",
+      "framing",
+      "confirmation",
+      "overconfidence"
+    ],
+    "provenance_required_for_new_runs": [
+      "run_id",
+      "variant",
+      "cognitive",
+      "pooling",
+      "seed",
+      "head_seed",
+      "git_commit",
+      "dirty_diff_sha256",
+      "base_revision",
+      "base_weight_sha256",
+      "tokenizer_vocab_sha256",
+      "role_token_ids",
+      "embedding_shape",
+      "joint_config",
+      "optimizer_and_schedule",
+      "objective_weights",
+      "trained_tasks",
+      "data_manifest_sha256",
+      "split_manifest_sha256",
+      "ordered_train_ids_sha256",
+      "ordered_validation_ids_sha256",
+      "ordered_evaluation_ids_sha256",
+      "input_and_target_hashes",
+      "retained_history_ids",
+      "checkpoint_sha256",
+      "selection_rule",
+      "exposure_ledger_id",
+      "fixture_or_trained_status"
+    ],
+    "checkpoint_policy": "Separate directory per seed/variant/profile; never substitute B for A. New saves authenticate variant/pooling/tokenizer identity; legacy B validated against saved configuration without rewriting it.",
+    "training_cohort": "UNAPPROVED. M1 cohort is not a full training population.",
+    "evaluation_cohort": "M1 IDs and existing demo test are already exposed; no fresh confirmatory performance claims."
+  },
+  "exposure_ledger": {
+    "id": "biasformer_exposure_20261123_v1",
+    "as_of": "2026-11-23",
+    "entries": [
+      {
+        "cohort": "existing_cpu_demo_cohort_v1_history2",
+        "splits": [
+          "train",
+          "val",
+          "test"
+        ],
+        "state": "previously_inspected",
+        "uses": [
+          "demo head training on train",
+          "checkpoint selection on val",
+          "published local demo metrics and prior audit on test",
+          "M1 deterministic fixture/length inspection"
+        ],
+        "fresh_confirmatory": false
+      },
+      {
+        "cohort": "historical notebook CSV Peterson/Ruggeri/Wulff aggregate results",
+        "state": "previously_inspected",
+        "row_id_provenance": "unavailable",
+        "fresh_confirmatory": false
+      }
+    ],
+    "policy": "Any future tuning or cohort inspection must append a dated exposure record. Freeze a separately approved untouched evaluation population before confirmatory claims."
+  },
+  "missing_handoffs": [
+    "original trained Model A checkpoint/tokenizer/config/predictions",
+    "original fine-tuned Model B checkpoint/tokenizer/config/predictions",
+    "original Person 2 split archives/manifests and sampled IDs",
+    "separate previous Person 5 workspace"
+  ]
+}

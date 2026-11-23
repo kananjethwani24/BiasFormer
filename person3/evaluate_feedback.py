@@ -53,6 +53,8 @@ def main():
     p.add_argument("--manifest", default="results/split_manifest.json")
     p.add_argument("--synthetic", action="store_true", help="Explicit software-only labeling")
     args=p.parse_args()
+    if Path(args.out).exists() or Path(args.out).with_suffix('.records.jsonl').exists():
+        raise ValueError('Feedback outputs already exist; choose a new destination')
     module,name=args.predictor.split(":",1)
     predictor=getattr(importlib.import_module(module),name)()
     config=json.loads(Path(args.config).read_text())

@@ -40,17 +40,32 @@ def corrected_options(frame, key):
     return frame
 
 
-def choice_examples(frame, key, max_history=5, feedback_mask=False):
+def choice_examples(frame, key, max_history=5, feedback_mask=False, strict_rewards=False):
+    """Strict reward preparation rejects unsupported nonempty feedback.
+
+    The default retains choice-only compatibility for tasks without a reward
+    grammar. Empty/missing feedback remains a masked target in either mode.
+    """
+    if key not in p2.EXPS:
+        raise ValueError(f"Unknown experiment key: {key}")
+    frame = frame[frame.experiment == p2.EXPS[key]].copy()
     frame = corrected_options(frame, key)
-    rows = p2.build_rows(frame, key, max_hist=max_history)
     reward_by_id = {}
     try:
         adapter = get_adapter(p2.EXPS[key])
     except ValueError:
+        if strict_rewards:
+            raise
         adapter = None
     for r in frame.itertuples():
         reward = adapter.extract(r.outcome) if adapter else None
-        reward_by_id[(str(r.participant), int(r.trial_index))] = reward.value if reward else None
+        if strict_rewards and reward is None and p2.safe_text(r.outcome).strip():
+            raise ValueError("Unsupported reward format; expected audited experienced feedback")
+        identity = (str(r.experiment), str(r.participant), int(r.trial_index))
+        if identity in reward_by_id:
+            raise ValueError("Duplicate source reward trial ID")
+        reward_by_id[identity] = reward.value if reward else None
+    rows = p2.build_rows(frame, key, max_hist=max_history)
     examples = []
     for row in rows.to_dict("records"):
         # Only this explicit whitelist ever enters the encoder.
@@ -62,7 +77,7 @@ def choice_examples(frame, key, max_history=5, feedback_mask=False):
             sample_id=json.dumps([row["experiment"], str(row["participant"]), int(row["trial_index"]) ]),
             experiment=row["experiment"], participant=str(row["participant"]),
             trial_index=int(row["trial_index"]), kind="choice", inputs=inputs,
-            choice=int(row["label"]), reward=reward_by_id[(str(row["participant"]), int(row["trial_index"]))],
+            choice=int(row["label"]), reward=reward_by_id[(row["experiment"], str(row["participant"]), int(row["trial_index"]))],
             bias=[None] * 4, intensity=[None] * 4)
         if feedback_mask and adapter and inputs["hist"] and adapter.extract(inputs["hist"][-1][3]):
             import copy
@@ -81,6 +96,8 @@ def bias_examples(labels, jansen=None, raw_texts=None):
     retrospective participant assessments, not pre-decision predictions.
     """
     from biasformer.confirmation_features import features_for, FEATURE_NAMES
+    if jansen is not None and jansen.duplicated(["experiment", "participant"]).any():
+        raise ValueError("Duplicate participant assessment input")
     answers = {} if jansen is None else {
         (str(r["experiment"]), str(r["participant"])): r for r in jansen.to_dict("records")}
     examples = []
@@ -158,6 +175,15 @@ def validate_examples(parts):
                 raise ValueError("Invalid completed-history representation")
             if row["kind"] == "assessment" and (row["choice"] is not None or row["reward"] is not None):
                 raise ValueError("Participant assessments cannot supervise trial targets")
+            if row["kind"] == "choice" and any(v is not None for v in row["bias"] + row["intensity"]):
+                raise ValueError("Trial rows cannot supervise participant bias assessments")
+            if any(v is not None for v in row["bias"][:2] + row["intensity"][:2]):
+                raise ValueError("Anchoring/framing have no validated individual labels")
+            if row["kind"] == "assessment":
+                if row["trial_index"] is not None or inputs["options"] or inputs["hist"]:
+                    raise ValueError("Assessments require separate participant-level inputs")
+                if sum(row["bias"][i] is not None or row["intensity"][i] is not None for i in range(4)) > 1:
+                    raise ValueError("Assessment has targets from different measurements")
             if row["kind"] == "choice" and (len(inputs["options"]) != 2 or len(set(inputs["options"])) != 2):
                 raise ValueError("Choice examples need two distinct current actions")
             if set(row["inputs"]) != {"instruction", "state", "options", "hist", "h_used"}:
@@ -186,11 +212,35 @@ def render_example(row, cognitive=True):
     return p2.render(row["inputs"], cognitive)
 
 
+def audit_variant_lengths(rows, tokenizers, max_length=1024):
+    """Audit the same retained histories; never truncate or select per variant."""
+    if set(tokenizers) != {"A", "B"}:
+        raise ValueError("Both A and B tokenizers are required")
+    records = []
+    for row in rows:
+        lengths = {v: len(tok(render_example(row, v == "B"), truncation=False)["input_ids"])
+                   for v, tok in tokenizers.items()}
+        records.append(dict(sample_id=row["sample_id"], history_used=row["inputs"]["h_used"],
+                            lengths=lengths, fits_both=all(n <= max_length for n in lengths.values())))
+    return dict(policy="same histories; no truncation; common rejection if either exceeds limit",
+                max_length=max_length, n=len(rows),
+                maxima={v: max((r["lengths"][v] for r in records), default=0) for v in tokenizers},
+                rejected_ids=[r["sample_id"] for r in records if not r["fits_both"]], records=records)
+
+
 class JointCollator:
     def __init__(self, tokenizer, max_length=1024, cognitive=True):
         self.tokenizer, self.max_length, self.cognitive = tokenizer, max_length, cognitive
 
     def __call__(self, rows):
+        for row in rows:
+            options = row["inputs"]["options"]
+            # Assessments have no action target. Prediction-only rows may omit kind.
+            is_choice = row.get("kind") == "choice" or (row.get("kind") is None and bool(options))
+            if is_choice and (len(options) != 2 or len(set(options)) != 2):
+                raise ValueError("Choice examples need two distinct current actions")
+            if row["choice"] is not None and row["choice"] not in (0, 1):
+                raise ValueError("Only two-action choice tasks are supported")
         texts = [render_example(r, self.cognitive) for r in rows]
         encoded = self.tokenizer(texts, padding=True, truncation=False, return_tensors="pt")
         if encoded["input_ids"].shape[1] > self.max_length:
