@@ -32,3 +32,6 @@ data/external/
 *.pem
 *.key
 credentials*.json
+
+# Immutable local teammate handoff: large learned weights and participant rows.
+/Files/

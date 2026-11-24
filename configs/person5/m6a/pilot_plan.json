@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "approval_status": "pending_final_approval",
+  "training_authorized": false,
+  "preservation_commit": "f72a6752c1f00a3b391d3fc35f1d3c8bf4d585c6",
+  "base_directory": "output/person5/pretrained",
+  "base_revision": "unknown upstream revision; local content-addressed snapshot only",
+  "data_directory": "output/final/data",
+  "population": "existing_cpu_demo_cohort_v1_history2; exposed development pilot only",
+  "context_proposal": "history two for first pilot; explicit proposed overlay, original M0 history-five matrix unchanged",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "first_pilot_seed": 42,
+  "head_seed": 137,
+  "recipe": {
+    "trainer": "cached_cpu",
+    "freeze_encoder": true,
+    "device": "cpu",
+    "precision": "float32",
+    "optimizer": "AdamW",
+    "learning_rate": 0.0005,
+    "weight_decay": 0.001,
+    "encoding_microbatch": 4,
+    "head_microbatch": 32,
+    "gradient_accumulation": 1,
+    "effective_head_batch": 32,
+    "epochs": 30,
+    "patience": 5,
+    "schedule": "none",
+    "gradient_clip_norm": 1.0,
+    "validation_frequency": "every_epoch",
+    "selection": "weighted_validation_score",
+    "improvement_threshold": 1e-05,
+    "sampling": "enabled_group_balanced_with_replacement",
+    "resume": "reject"
+  },
+  "asset_sha256": {
+    "output/person5/pretrained/model.safetensors": "0a451cc20c2f8d1029dba4e2352c77c905474e27512d15a56565d4f6a740e9e3",
+    "output/person5/pretrained/config.json": "640f7b6a077b1142228607c72848b48e4829a3549513b9a248562f78b533f7a6",
+    "output/person5/pretrained/tokenizer.json": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+    "output/person5/pretrained/tokenizer_config.json": "e7cb600a544347011cd31309043438c57b4fe30d53bbd18d1ad337a044a02bd3",
+    "output/person5/pretrained/special_tokens_map.json": "e386620cb5e9f6570fe98481fde86167b4236cdebdcc42308652574122561619",
+    "output/final/demo/model/joint.pt": "2e91d8808702828f1669c4e051e9c260d9cd0642f71cd6ba7f310ca403ba48ce",
+    "data/psych101/prompts_training.jsonl": "7a370a94084acd6f73f20d6559214683cfadcab8a1f69e369df285ba75ccef01",
+    "output/real_bias/jansen_overconfidence_participants.parquet": "52b400f05364d66e27b63c814c714b637fa9f0e8f1f996175ebd98c948fc8c56"
+  },
+  "runs": [
+    {
+      "variant": "A",
+      "profile": "choice",
+      "config": "configs/person5/m6a/A_choice.json",
+      "output_template": "output/pilots/m6_proposed/seed_{seed}/A/choice"
+    },
+    {
+      "variant": "A",
+      "profile": "choice_reward",
+      "config": "configs/person5/m6a/A_choice_reward.json",
+      "output_template": "output/pilots/m6_proposed/seed_{seed}/A/choice_reward"
+    },
+    {
+      "variant": "A",
+      "profile": "choice_bias",
+      "config": "configs/person5/m6a/A_choice_bias.json",
+      "output_template": "output/pilots/m6_proposed/seed_{seed}/A/choice_bias"
+    },
+    {
+      "variant": "A",
+      "profile": "joint",
+      "config": "configs/person5/m6a/A_joint.json",
+      "output_template": "output/pilots/m6_proposed/seed_{seed}/A/joint"
+    },
+    {
+      "variant": "B",
+      "profile": "choice",
+      "config": "configs/person5/m6a/B_choice.json",
+      "output_template": "output/pilots/m6_proposed/seed_{seed}/B/choice"
+    },
+    {
+      "variant": "B",
+      "profile": "choice_reward",
+      "config": "configs/person5/m6a/B_choice_reward.json",
+      "output_template": "output/pilots/m6_proposed/seed_{seed}/B/choice_reward"
+    },
+    {
+      "variant": "B",
+      "profile": "choice_bias",
+      "config": "configs/person5/m6a/B_choice_bias.json",
+      "output_template": "output/pilots/m6_proposed/seed_{seed}/B/choice_bias"
+    },
+    {
+      "variant": "B",
+      "profile": "joint",
+      "config": "configs/person5/m6a/B_joint.json",
+      "output_template": "output/pilots/m6_proposed/seed_{seed}/B/joint"
+    }
+  ]
+}

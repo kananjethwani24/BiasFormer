@@ -1,0 +1,11 @@
+{
+  "model_name": "output/person5/pretrained",
+  "cognitive": false,
+  "max_history": 2,
+  "max_length": 1024,
+  "feedback_weight": 0.0,
+  "reward_weight": 1.0,
+  "bias_weight": 0.0,
+  "intensity_weight": 0.0,
+  "dropout": 0.1
+}

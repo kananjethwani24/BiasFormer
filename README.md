@@ -5,13 +5,16 @@ choice model, reward/feedback learning, and masked cognitive-bias and intensity
 heads. Person 5's shared-model workflow is documented in
 [the integration guide](docs/person5_integration.md).
 
-M0–M5 CPU integration contracts are verified; this is not a completed trained
-Model A/B research comparison. ModernBERT checkpoints, the full frozen data cohort
-and local verification outputs are **not included in Git**. See the
-[M0–M5 reproduction and local-asset guide](docs/M0_M5_REPRODUCIBILITY.md)
-and [milestone reports](reports/integration/M5_FEEDBACK_REPORT.md).
-Missing original A/B fine-tuned checkpoints and split archives remain explicit
-blockers; untrained Model A fixtures are software checks only.
+M0–M5 CPU integration contracts are verified. Person 2's recovered trained A/B
+**choice-only** models are now imported independently and their historical
+saved-prediction comparison is verified without retraining. The default
+multi-task B demonstration remains a separate frozen-encoder system.
+ModernBERT checkpoints, participant data and local verification outputs are
+**not included in Git**. See the [recovered-model guide](docs/RECOVERED_CHOICE_MODELS.md)
+and [integration report](reports/integration/RECOVERED_AB_INTEGRATION_REPORT.md).
+Historical [M0–M5 reports](reports/integration/M5_FEEDBACK_REPORT.md) retain their
+original evidence/availability dates. Original full split/source archives and
+upstream runtime/config provenance remain incomplete; no new training matrix is claimed.
 
 ## Demonstrate the completed project
 
@@ -22,11 +25,12 @@ the saved checkpoint's measured evaluation. The demonstration checkpoint uses a
 frozen pretrained ModernBERT-base encoder with trained prediction heads on a
 declared real-data CPU cohort.
 
-On a new checkout, run **Prepare_BiasFormer.bat** once to install dependencies and
-reproduce the data, training, evaluation and demo bundle. A distributed archive
-can include the trained bundle, allowing preparation to verify that model without
-downloading the raw corpus or retraining. The initial build requires internet and
-CPU time; an already prepared demonstration runs locally without internet.
+For the final integration handoff, restore the separately supplied trained
+artifacts and follow [the final reproduction guide](docs/FINAL_INTEGRATION_GUIDE.md).
+Verify the existing bundle with `scripts/verify_demo.py`; an already prepared
+demonstration runs locally without internet. **Prepare_BiasFormer.bat** can
+rebuild data and invoke training when a bundle is absent, so it is not a read-only
+verification step and is not required to reuse the recovered models.
 
 See [the five-minute demo guide](docs/DEMO_GUIDE.md) and
 [the final measured project report](docs/FINAL_PROJECT.md).

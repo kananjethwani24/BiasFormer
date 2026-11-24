@@ -1,12 +1,12 @@
 # BiasFormer implementation checklist
 
-Audit baseline: local `person5-integration` at `0851872108bd6ecd194c7a709f9079f5bbe0566f`, 23 November 2026. M0/M1/M2/M3/M4 are accepted. The user authorized M5 feedback sensitivity, cohort alignment and behavioural contract verification on CPU only on 23 November 2026. M6/M7 remain unauthorized. The GitHub implementation is authoritative; the synopsis is reference material only. No full-model training recipe is approved. See `INTEGRATION_MASTER_AUDIT.md` for evidence and pass/fail criteria.
+Current baseline: `person5-integration` at `f72a6752c1f00a3b391d3fc35f1d3c8bf4d585c6`, saved and verified on GitHub. M0–M5 are accepted. On 23 November 2026 the user authorized M6-A pilot-readiness preparation and CPU preflight only. M6-B training, M7, GPU runs and the research matrix remain unauthorized. The implementation is authoritative; the synopsis is reference material only. The M6-A recipe is proposed and pending final approval. Historical milestone sections below retain their original execution scope.
 
 ## Approval gate
 
-- [x] M0–M4 accepted; M5 CPU feedback/behaviour evaluation contracts authorized only.
+- [x] M0–M5 accepted, committed and pushed; remote SHA verified before M6-A.
 - [x] Keep `main`, existing branches, notebook, checkpoints and historical results unchanged; verify preservation hashes.
-- [x] No merges, commits, pushes, GPU training or full-variant training performed.
+- [x] Preservation commit/push separately authorized and completed; no M6 commit, push, merge, GPU or research training.
 - [x] Store M0/M1 verification in new `output/integration/m0_m1_20261123/`.
 
 ## Provenance and handoffs
@@ -120,4 +120,61 @@ Audit baseline: local `person5-integration` at `0851872108bd6ecd194c7a709f9079f5
 - [x] Preserve public demo defaults and the historical feedback feature cache; new M5 evaluation recomputes fresh aligned predictions.
 - [x] Record 22 M5 targeted, 214 Person 3/M0-M4 regression and 469 full-suite passes; zero failures/errors/skips. Existing demo verifies. All historical artifacts are unchanged; the only protected-source exception is the reconstructed/verified two-line CLI overwrite guard.
 
-**Current stopping point:** M5 is complete within its CPU evaluation-contract scope. See `reports/integration/M5_FEEDBACK_REPORT.md`. Stopped here. M6 pilot-readiness work is recommended only after separate approval; M6/M7, feedback training and research/full-size training remain unauthorized.
+**Historical M5 stopping point:** M5 completed its CPU evaluation-contract scope before the separately authorized preservation and M6-A tasks. See `reports/integration/M5_FEEDBACK_REPORT.md`.
+
+## M6-A pilot-readiness preparation
+
+- [x] Verify local and remote preservation commit `f72a6752c1f00a3b391d3fc35f1d3c8bf4d585c6`; keep `main` unchanged.
+- [x] Inspect live/cached trainer differences, accepted matrix, source provenance, checkpoints and host hardware.
+- [x] Prepare eight independent A/B configuration proposals and one exact cached-CPU recipe; feedback stays zero and training authorization false.
+- [x] Explicitly propose history two for the exposed first pilot; preserve the original history-five matrix unchanged.
+- [x] Add read-only CPU preflight with unconditional train-mode rejection, strict output safety, source joins, split/hash/ID checks and normalization preview.
+- [x] Record shared A/B inputs, tokenizers, lengths, masks, assessment coverage and immutable manifest evidence without constructing a new dataset.
+- [x] Provide staged commands, resource estimates, minimum supervision gates, evaluation and no-resume policy in `docs/M6A_EXECUTION_PLAN.md`.
+- [x] Pass 25 M6-A targeted tests and 494 full-suite tests (including 131 M0–M5 focused cases), with zero failures/errors/skips; demo verifies, all 214 non-checklist start fingerprints and both Git remote refs are preserved.
+- [ ] Obtain approval of the exact frozen-encoder recipe, history-two exposed development cohort and target compute host.
+- [ ] Approve and review M6-B selected-run dispatch, request pinning and a measured CPU encoding/head-epoch resource pilot.
+- [ ] Resolve confirmation coverage failures before research bias/joint pilots; no relabeling or silent task removal.
+- [ ] Obtain original A/B handoffs or approve matched new reproduction; identify an eligible future evaluation population.
+- [ ] Authorize any dataset derivation, real training, benchmark, GPU work or full experiment matrix separately.
+
+**Current stopping point:** M6-A preparation only. See `reports/integration/M6_PILOT_READINESS_REPORT.md` for verification results. No M6-B training, research matrix, GPU experiment, M6 commit or push is authorized or performed.
+
+## Recovered trained A/B integration — 24 November 2026
+
+This separately authorized section supersedes earlier missing-checkpoint/current-stopping labels for current availability. M6-A proposals remain preserved and pending; no M6-B training is activated.
+
+- [x] Authenticate original A/B primary and older-A fingerprints, all immutable handoff files, saved tokenizers and restricted audited-row loading.
+- [x] Reuse unchanged `import_person2` and shared rendering/pooling; resolve the local architecture path through a hashed config without relaxing logical model-name/vocabulary/shape guards.
+- [x] Save independent history-five/1,024-token A/B shared checkpoints into new directories; preserve all original learned choice tensors bit-identically.
+- [x] Verify converted reload, original/converted tokenization on all 26 sample rows and the existing keyed prediction route.
+- [x] Preserve choice-only trained flags; disable/suppress untrained reward, classification, intensity and feedback slots; keep the existing multi-task B demo separate.
+- [x] Reproduce the original two-row diagnostic and 24 deterministic stratified additional rows with fixed predeclared tolerances and exact repeated inference.
+- [x] Record CPU FP32 versus saved-array discrepancies, bounded two-row CPU FP16 probes, token/input hashes, runtime and working-set observations without claiming full-population forward reproduction.
+- [x] Re-evaluate all 12 saved arrays and reconcile committed CSVs; export keyed historical predictions with legal actions and input/source hashes.
+- [x] Compare primary Peterson test predictions on 110,935 decisions / 1,374 participants using 1,000 paired participant-cluster bootstrap resamples.
+- [x] Evaluate three shared historical masking targets per model with existing Person 3 adapters/metrics; retain limited descriptive meaning.
+- [x] Reuse train-only uniform/repeat baselines and reward-sign behaviour; explicitly refuse full chronological Q/RW claims without complete original training histories.
+- [x] Pass 23 focused CPU tests and 106 inference-only regression cases (8 gradient cases deselected); guards execute zero optimizer/backward calls.
+- [x] Keep weights/participant ZIPs outside Git; add small original/converted manifests and current documentation.
+- [x] Pass original-byte/dtype/shape checks for all 138 choice tensors per model; verify the existing trained demo; preserve all 51 handoff files and 235 other start fingerprints.
+- [ ] Obtain original upstream config/revision and complete source histories if exact original-runtime reproduction or full chronological baselines are required.
+
+**Current stopping point:** recovered trained-choice integration/evaluation only. See `reports/integration/RECOVERED_AB_INTEGRATION_REPORT.md`. No retraining, GPU job, matrix run, merge, commit or push.
+
+## Final integration QA and submission readiness — 24 November 2026
+
+The assigned integration scope reuses recovered teammate training; M6-A training proposals are historical/disabled and are not prerequisites for this handoff.
+
+- [x] Audit three separate systems: original trained history-five choice A/B and the independent frozen history-two multi-task B demo.
+- [x] Recheck all 138 original/converted choice tensors per model byte-for-byte, saved tokenizer/pooling, hashes and strict reload.
+- [x] Re-run the unchanged fixed 26-row FP32 diagnostics for both A/B with exact repeats and zero difference from prior converted-model inference; suppress untrained auxiliary outputs.
+- [x] Freshly validate all 12 saved arrays and every keyed export; recompute six scope-separated participant-paired comparisons without full-population neural inference.
+- [x] Run the complete authorized deterministic CPU suite: 517 passed, zero failures/errors/skips, 32 existing warnings; tiny software optimizer/backward tests only, with full-size/non-CPU optimization guards.
+- [x] Verify real default demo status/static/prediction HTTP routes, reward, eligible masking and both supported assessments on a temporary local server; close it afterward without changing defaults.
+- [x] Document capabilities, historical exposure, supported/unsupported tasks, source-forecast/history limits and reproducible commands with required assets.
+- [x] Prepare an explicit 28-file source staging/commit plan; exclude all large/private artifacts and retain historical planning/audit records.
+- [x] Correct the README preparation recommendation because it can rebuild/train; direct the final handoff to supplied artifacts and verification.
+- [ ] Obtain separate approval before staging, committing or pushing the reviewed changes.
+
+**Current stopping point:** final integration QA complete within the documented evidence and limitations. See `reports/integration/FINAL_INTEGRATION_QA_REPORT.md`, `docs/FINAL_INTEGRATION_GUIDE.md` and `docs/FINAL_MODEL_CAPABILITIES.md`. No actual pretrained/full-size retraining, GPU job, new labels/dataset rebuild, merge, stage, commit or push.

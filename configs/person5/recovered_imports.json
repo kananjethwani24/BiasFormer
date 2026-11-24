@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "status": "verified original trained choice-model imports; no retraining",
+  "population": "recovered_person2_history5_exposed_historical",
+  "training_authorized": false,
+  "source_manifest": "configs/person5/recovered_artifacts.json",
+  "source_manifest_sha256": "574632f22eab9ff1d1bd35b496fd458ef7e9d313d59d1abd849a1c027da55106",
+  "source_git_commit": "f72a6752c1f00a3b391d3fc35f1d3c8bf4d585c6",
+  "source_code_sha256": {
+    "biasformer/recovered.py": "bbc5ef3361383eb2f316eb3d55208d20dce2f11dc44a997e5af030fbb6e28637",
+    "biasformer/historical_data.py": "e72957760e8fe621603dea47023f9f7a7256f087caabd38895672bbbaea0b375"
+  },
+  "variants": {
+    "A": {
+      "original_checkpoint_sha256": "73d0728e338d1935fd6b6233ee2036a6cdde3bb8d5dfc3be636e4a4978132ce8",
+      "converted_checkpoint_sha256": "2846220a80e2fab7e9623985c6557cfa987f3483b6f0dff3cd52fccda4aeb404",
+      "checkpoint_directory": "output/integration/recovered_ab_20261124/run_final/A",
+      "identity": {
+        "variant": "A",
+        "cognitive": false,
+        "pooling": "final_sep",
+        "tokenizer_length": 50368,
+        "tokenizer_sha256": "723c223c839224e88be148275579b9c4e19738fa6b3a8400ac584e8761d79b67",
+        "role_token_ids": {},
+        "sep_token_id": 50282,
+        "embedding_rows": 50368,
+        "hidden_size": 768
+      },
+      "trained_tasks": [
+        "choice"
+      ],
+      "reload_max_abs_error": 0.0,
+      "original_unchanged": true
+    },
+    "B": {
+      "original_checkpoint_sha256": "dc8dcc26a06e2519959fa1c03df7f9350233c797db4f5bed3c15f97b4d25177f",
+      "converted_checkpoint_sha256": "585a5e81a597623be7df205ac8ffad45168030faeb51ca291e9b59e6efaa7aa0",
+      "checkpoint_directory": "output/integration/recovered_ab_20261124/run_final/B",
+      "identity": {
+        "variant": "B",
+        "cognitive": true,
+        "pooling": "current_decision",
+        "tokenizer_length": 50374,
+        "tokenizer_sha256": "25b1bd7aeed9ac4149361b406818f869b716d3c52c28087d70ebd3df04b745aa",
+        "role_token_ids": {
+          "[INSTRUCTION]": 50368,
+          "[STATE]": 50369,
+          "[OPTIONS]": 50370,
+          "[PREVIOUS_ACTION]": 50371,
+          "[PREVIOUS_OUTCOME]": 50372,
+          "[CURRENT_DECISION]": 50373
+        },
+        "sep_token_id": 50282,
+        "embedding_rows": 50432,
+        "hidden_size": 768
+      },
+      "trained_tasks": [
+        "choice"
+      ],
+      "reload_max_abs_error": 0.0,
+      "original_unchanged": true
+    }
+  },
+  "verification": {
+    "original_choice_tensors_bit_identical_per_variant": 138,
+    "sampled_rows_per_variant": 26,
+    "saved_probability_sets_evaluated": 12,
+    "original_population_forward_recomputed": false,
+    "optimizer_steps": 0
+  },
+  "evidence_directory": "output/integration/recovered_ab_20261124",
+  "report": "reports/integration/RECOVERED_AB_INTEGRATION_REPORT.md",
+  "retrieval": "Immutable Files/ archives and audited rows are a private handoff from Person 2. See recovered_artifacts.json for all hashes; large weights/data are ignored local assets."
+}
